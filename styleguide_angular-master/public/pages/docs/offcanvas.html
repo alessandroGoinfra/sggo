@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Offcanvas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        /* CSS to handle the offcanvas toggle without JS */
+        #offcanvas-drawer:target {
+            visibility: visible;
+        }
+
+        #offcanvas-drawer:target .drawer-overlay {
+            opacity: 1;
+        }
+
+        #offcanvas-drawer:target .drawer-content {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Gaveta Lateral (Offcanvas)</h1>
+                <p class="doc-subtitle">Painéis deslizantes ocultos para exibir informações extras ou menus (Adaptado do
+                    Preline UI).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Offcanvas (CSS Target)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview py-12 flex justify-center w-full relative z-0">
+
+                            <!-- Botão disparador -->
+                            <a href="#offcanvas-drawer" class="sgp-btn sgp-btn--primary">
+                                Abrir Gaveta Lateral
+                            </a>
+
+                            <!-- Componente Offcanvas (Escondido por padrão) -->
+                            <div id="offcanvas-drawer"
+                                class="fixed inset-0 z-[100] visibility-hidden transition-all invisible">
+                                <!-- Overlay -->
+                                <a href="#"
+                                    class="drawer-overlay absolute inset-0 bg-slate-900/50 backdrop-blur-sm opacity-0 transition-opacity duration-300"></a>
+
+                                <!-- Gaveta (Direita) -->
+                                <div
+                                    class="drawer-content absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+                                    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                                        <h3 class="font-bold text-lg text-[#2D4B9B]">Detalhes do Processo</h3>
+                                        <!-- Fechar -->
+                                        <a href="#"
+                                            class="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors">
+                                            <i data-lucide="x" class="w-5 h-5"></i>
+                                        </a>
+                                    </div>
+                                    <div class="p-6 flex-1 overflow-y-auto text-slate-600 text-sm">
+                                        <p class="mb-4">Este é um exemplo de offcanvas/gaveta lateral feita sem
+                                            JavaScript obrigatorio, utilizando a técnica de :target do CSS.</p>
+                                        <p>Você pode colocar formulários, menus móveis, ou de detalhes aqui.</p>
+                                    </div>
+                                    <div class="p-4 border-t border-slate-100 flex gap-3 justify-end bg-slate-50">
+                                        <a href="#" class="sgp-btn sgp-btn--outline">Cancelar</a>
+                                        <a href="#" class="sgp-btn sgp-btn--primary">Salvar Alterações</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Disparador (Aponta para o ID) --&gt;
+&lt;a href="#offcanvas-id" class="sgp-btn sgp-btn--primary"&gt;Abrir Gaveta&lt;/a&gt;
+
+&lt;!-- Gaveta (Note o CSS via &lt;style&gt; acima) --&gt;
+&lt;div id="offcanvas-id" class="fixed inset-0 z-[100] invisible"&gt;
+    &lt;a href="#" class="drawer-overlay absolute inset-0 bg-slate-900/50 opacity-0 transition-opacity"&gt;&lt;/a&gt;
+    
+    &lt;div class="drawer-content absolute right-0 top-0 bottom-0 max-w-sm bg-white translate-x-full transition-transform"&gt;
+        &lt;!-- Header --&gt;
+        &lt;div class="p-4 border-b flex justify-between"&gt;
+            &lt;h3 class="font-bold"&gt;Título&lt;/h3&gt;
+            &lt;a href="#"&gt;&lt;i data-lucide="x"&gt;&lt;/i&gt;&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;!-- Body --&gt;
+        &lt;div class="p-4 overflow-y-auto"&gt;...&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

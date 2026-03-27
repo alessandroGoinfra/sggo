@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Tabelas (Tables)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Table Component Styles */
+        .sgp-table-container {
+            background: white;
+            border: 1px solid var(--neutral-300);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            width: 100%;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sgp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .sgp-table thead {
+            background-color: #F8FAFC;
+            border-bottom: 1px solid var(--neutral-300);
+        }
+
+        .sgp-table th {
+            padding: 16px 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+        }
+
+        .sgp-table td {
+            padding: 16px 24px;
+            border-bottom: 1px solid #F1F5F9;
+            color: var(--text-primary);
+            vertical-align: middle;
+        }
+
+        .sgp-table tbody tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        .sgp-table tbody tr:hover {
+            background-color: rgba(158, 24, 48, 0.02);
+        }
+
+        /* User Info Helper Classes (Inside Table) */
+        .sgp-user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sgp-user-info__name {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .sgp-user-info__email {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Tabelas (Tables)</h1>
+                <p class="doc-subtitle">Estruturas densas de dados com suporte a zebra striping e elementos de status
+                    integrados.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Estilos</h2>
+                <div class="doc-variant-table">
+                    <!-- Standard Data Table -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-table-container">
+                                <table class="sgp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Usuário</th>
+                                            <th>Perfil Vinculado</th>
+                                            <th>Status</th>
+                                            <th class="text-center">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="sgp-user-info">
+                                                    <span class="sgp-user-info__name">Lucas Oliveira</span>
+                                                    <span class="sgp-user-info__email">usuario.exemplo@goinfra.go.gov.br</span>
+                                                </div>
+                                            </td>
+                                            <td><span class="text-xs font-medium text-slate-500">Administrador
+                                                    Regional</span></td>
+                                            <td><span class="sgp-badge sgp-badge--success">Ativo</span></td>
+                                            <td class="flex justify-center gap-2">
+                                                <button
+                                                    class="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-brand-blue"
+                                                    title="Visualizar">
+                                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                                </button>
+                                                <button
+                                                    class="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-brand-primary"
+                                                    title="Editar">
+                                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                                </button>
+                                                <button
+                                                    class="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-red-600"
+                                                    title="Excluir">
+                                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="sgp-user-info">
+                                                    <span class="sgp-user-info__name">Ana Beatriz</span>
+                                                    <span class="sgp-user-info__email">usuario.exemplo@goinfra.go.gov.br</span>
+                                                </div>
+                                            </td>
+                                            <td><span class="text-xs font-medium text-slate-500">Gestor Local</span>
+                                            </td>
+                                            <td><span class="sgp-badge sgp-badge--danger">Inativo</span></td>
+                                            <td class="flex justify-center gap-2">
+                                                <button
+                                                    class="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-brand-blue"
+                                                    title="Visualizar">
+                                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                                </button>
+                                                <button
+                                                    class="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-brand-primary"
+                                                    title="Editar">
+                                                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                                </button>
+                                                <button
+                                                    class="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-red-600"
+                                                    title="Excluir">
+                                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="sgp-table-container"&gt;
+    &lt;table class="sgp-table"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Usuário&lt;/th&gt;
+                &lt;th&gt;Perfil&lt;/th&gt;
+                ...
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;...&lt;/td&gt;
+                ...
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-skeleton" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Estados de Carregamento (Skeleton)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-table-container">
+                                <table class="sgp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <div class="sgp-skeleton w-24 h-3"></div>
+                                            </th>
+                                            <th>
+                                                <div class="sgp-skeleton w-32 h-3"></div>
+                                            </th>
+                                            <th>
+                                                <div class="sgp-skeleton w-16 h-3"></div>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="sgp-skeleton w-40 h-4"></div>
+                                            </td>
+                                            <td>
+                                                <div class="sgp-skeleton w-32 h-4"></div>
+                                            </td>
+                                            <td>
+                                                <div class="sgp-skeleton w-16 h-4"></div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="sgp-skeleton w-32 h-4"></div>
+                                            </td>
+                                            <td>
+                                                <div class="sgp-skeleton w-48 h-4"></div>
+                                            </td>
+                                            <td>
+                                                <div class="sgp-skeleton w-16 h-4"></div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Table Skeleton --&gt;
+&lt;tr&gt;
+    &lt;td&gt;&lt;div class="sgp-skeleton w-40 h-4"&gt;&lt;/div&gt;&lt;/td&gt;
+    &lt;td&gt;&lt;div class="sgp-skeleton w-32 h-4"&gt;&lt;/div&gt;&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-props" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Props / Classes Disponíveis</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-lg overflow-hidden shadow-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500">Classe</th>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500">Descrição</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-sans text-sm">
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-table-container</td>
+                                <td class="px-6 py-4">Wrapper que aplica bordas arredondadas e sombra à tabela.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-table</td>
+                                <td class="px-6 py-4">Classe principal da tabela. Ativa o zebra striping e hover
+                                    automático.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-user-info</td>
+                                <td class="px-6 py-4">Helper para exibir Nome e Email empilhados dentro da célula.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

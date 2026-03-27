@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Mockups (Devices)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Mockups (Devices)</h1>
+                <p class="doc-subtitle">Apresente capturas de tela, sistemas web e aplicativos móveis de forma elegante
+                    utilizando frames de dispositivos simulados com código (Baseado no Preline UI).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Variantes Disponíveis</h2>
+                <div class="doc-variant-table">
+                    <!-- Browser Mockup -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50 overflow-hidden">
+                            <!-- Browser Device -->
+                            <div
+                                class="relative mx-auto rounded-t-xl overflow-hidden bg-white border border-slate-200 shadow-xl max-w-2xl w-full">
+                                <!-- Top Bar -->
+                                <div class="bg-slate-100 flex items-center px-4 py-2 border-b border-slate-200">
+                                    <div class="flex gap-1.5">
+                                        <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                        <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                        <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                    </div>
+                                    <div
+                                        class="mx-auto bg-white rounded-md text-center px-4 py-1 text-xs text-slate-400 font-medium shadow-sm w-1/2 flex items-center justify-center gap-2">
+                                        <i data-lucide="lock" class="w-3 h-3"></i> www.goinfra.go.gov.br
+                                    </div>
+                                </div>
+                                <!-- Content Screen -->
+                                <div
+                                    class="bg-gradient-to-br from-white to-slate-50 p-8 min-h-[300px] flex items-center justify-center border-t border-slate-200">
+                                    <div class="text-center text-slate-400">
+                                        <div class="mb-4">
+                                            <img src="../../assets/imgs/goinfra-logo.svg" alt="GOINFRA Logo"
+                                                class="h-16 w-auto mx-auto object-contain opacity-80" />
+                                        </div>
+                                        <p class="text-sm font-bold text-[#2D4B9B]">Painel de Gestão (16:9)</p>
+                                        <p class="text-xs mt-1">Sistemas Institucionais da GOINFRA.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Browser Mockup (macOS Style) --&gt;
+&lt;div class="relative rounded-t-xl flex flex-col bg-white border border-slate-200 shadow-xl w-full"&gt;
+    &lt;!-- Barra do Navegador --&gt;
+    &lt;div class="bg-slate-100 flex items-center px-4 py-2 border-b border-slate-200"&gt;
+        &lt;!-- Botões Mac --&gt;
+        &lt;div class="flex gap-1.5"&gt;
+            &lt;div class="w-3 h-3 rounded-full bg-red-400"&gt;&lt;/div&gt;
+            &lt;div class="w-3 h-3 rounded-full bg-amber-400"&gt;&lt;/div&gt;
+            &lt;div class="w-3 h-3 rounded-full bg-green-400"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;!-- URL Bar --&gt;
+        &lt;div class="mx-auto bg-white rounded-md px-4 py-1 text-xs text-slate-400 shadow-sm w-1/2 flex justify-center gap-2"&gt;
+            &lt;i data-lucide="lock" class="w-3 h-3"&gt;&lt;/i&gt; www.goinfra.go.gov.br
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- Tela --&gt;
+    &lt;div class="bg-white min-h-[300px]"&gt;
+        &lt;img src="print-sistema.jpg" class="w-full h-auto" /&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Mockup -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <!-- Mobile Device -->
+                            <div
+                                class="relative mx-auto rounded-[2.5rem] overflow-hidden bg-slate-900 border-[10px] border-slate-900 shadow-2xl w-[280px] h-[580px]">
+                                <!-- Notch Emulation -->
+                                <div class="absolute top-0 inset-x-0">
+                                    <div class="mx-auto bg-slate-900 w-32 h-6 rounded-b-3xl"></div>
+                                </div>
+                                <!-- Screen -->
+                                <div class="bg-white w-full h-full rounded-[2rem] overflow-hidden relative">
+                                    <!-- Status Bar mockup -->
+                                    <div
+                                        class="h-10 w-full flex justify-between items-center px-6 pt-2 text-[10px] font-bold text-slate-800 absolute top-0 z-10">
+                                        <span>9:41</span>
+                                        <div class="flex gap-1.5 opacity-80">
+                                            <i data-lucide="bar-chart-2" class="w-3 h-3"></i>
+                                            <i data-lucide="wifi" class="w-3 h-3"></i>
+                                            <i data-lucide="battery-full" class="w-3 h-3"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- Inner Content -->
+                                    <div
+                                        class="h-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[#2D4B9B] to-[#1E3770]">
+                                        <div
+                                            class="w-20 h-20 bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center mb-6 shadow-2xl border border-white/20 p-3">
+                                            <img src="../../assets/imgs/goinfra-logo.svg" alt="GOINFRA"
+                                                class="w-full h-full object-contain drop-shadow" />
+                                        </div>
+                                        <h3 class="font-black text-white text-xl text-center mb-1 tracking-tight">App
+                                            GOINFRA</h3>
+                                        <p class="text-xs text-white/70 text-center font-medium">Ecossistema Mobile</p>
+
+                                        <button
+                                            class="mt-8 bg-[#00B140] hover:bg-[#0C7530] text-white text-sm font-bold py-3 px-8 rounded-full shadow-lg transition-all w-full border border-red-500/30">
+                                            Acessar Conta
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Mobile Device Mockup (iPhone Style) --&gt;
+&lt;div class="relative rounded-[2.5rem] bg-slate-900 border-[10px] border-slate-900 shadow-2xl w-[280px] h-[580px]"&gt;
+    &lt;!-- Notch --&gt;
+    &lt;div class="absolute top-0 inset-x-0"&gt;
+        &lt;div class="mx-auto bg-slate-900 w-32 h-6 rounded-b-3xl"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;!-- Tela (Coloque Imagem ou HTML aqui) --&gt;
+    &lt;div class="bg-white w-full h-full rounded-[2rem] overflow-hidden"&gt;
+        &lt;img src="print-app.jpg" class="w-full h-full object-cover" /&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

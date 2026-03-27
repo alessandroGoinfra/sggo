@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Accordion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        /* CSS to hide native details marker and add custom animation */
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary~* {
+            animation: sweep 0.2s ease-in-out;
+        }
+
+        @keyframes sweep {
+            0% {
+                opacity: 0;
+                transform: translateY(-5px)
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* Rotate chevron */
+        details[open] summary .lucide-chevron-down {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Sanfona (Accordion)</h1>
+                <p class="doc-subtitle">Exibe blocos de conteúdo colapsáveis para organizar a informação verticalmente
+                    (Adaptado do Preline UI para o Padrão GOINFRA).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Padrão com Bordas</h2>
+                <p class="text-slate-600 mb-6">Baseado no elemento nativo <code>&lt;details&gt;</code> do HTML5 para
+                    melhor acessibilidade sem depender de JavaScript externo.</p>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full max-w-[600px] flex-col gap-3">
+
+                            <!-- Item 1 -->
+                            <details
+                                class="group w-full bg-white border border-slate-200 rounded-lg overflow-hidden [&_summary::-webkit-details-marker]:hidden"
+                                open>
+                                <summary
+                                    class="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-slate-900 font-medium hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-[#00B140] focus:outline-none">
+                                    <h2 class="font-semibold text-[#00B140]">Como acesso os sistemas da GOINFRA?</h2>
+                                    <i data-lucide="chevron-down"
+                                        class="w-5 h-5 shrink-0 transition duration-200 text-slate-400 group-open:-rotate-180"></i>
+                                </summary>
+                                <div
+                                    class="px-4 pb-4 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                                    <p>O acesso pode ser feito utilizando o seu certificado digital ou as credenciais
+                                        fornecidas pelo portal do Cidadão (Gov.br) com nível de segurança Ouro ou Prata.
+                                    </p>
+                                </div>
+                            </details>
+
+                            <!-- Item 2 -->
+                            <details
+                                class="group w-full bg-white border border-slate-200 rounded-lg overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+                                <summary
+                                    class="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-slate-900 font-medium hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-[#00B140] focus:outline-none">
+                                    <h2 class="font-medium text-slate-700">Quais tipos de débitos posso parcelar?</h2>
+                                    <i data-lucide="chevron-down"
+                                        class="w-5 h-5 shrink-0 transition duration-200 text-slate-400 group-open:-rotate-180"></i>
+                                </summary>
+                                <div
+                                    class="px-4 pb-4 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                                    <p>Podem ser parcelados débitos inscritos em Dívida Ativa da União, sejam eles de
+                                        natureza previdenciária, não previdenciária ou de FGTS, observados os requisitos
+                                        normativos.</p>
+                                </div>
+                            </details>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Item do Accordion (Uso de details/summary) --&gt;
+&lt;details class="group w-full bg-white border border-slate-200 rounded-lg overflow-hidden" open&gt;
+    &lt;summary class="flex cursor-pointer items-center justify-between p-4 hover:bg-slate-50 transition-colors"&gt;
+        &lt;h2 class="font-semibold text-[#00B140]"&gt;Título da Pergunta&lt;/h2&gt;
+        &lt;i data-lucide="chevron-down" class="w-5 h-5 transition duration-200 text-slate-400 group-open:-rotate-180"&gt;&lt;/i&gt;
+    &lt;/summary&gt;
+    &lt;div class="px-4 pb-4 pt-1 text-slate-600 text-sm border-t border-slate-100"&gt;
+        &lt;p&gt;Conteúdo escondido da resposta...&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/details&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

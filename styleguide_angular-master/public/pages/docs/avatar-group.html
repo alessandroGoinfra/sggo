@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Avatar Group</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Grupo de Avatares</h1>
+                <p class="doc-subtitle">Empilha múltiplos avatares para representar equipes ou multiplicidade de
+                    usuários (Padrão Penguin UI / GOINFRA).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Stacked Group</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview p-12 flex justify-center">
+
+                            <!-- Avatar Group -->
+                            <div class="flex -space-x-3 cursor-pointer">
+                                <!-- User 1 -->
+                                <img class="inline-block w-10 h-10 rounded-full ring-2 ring-white"
+                                    src="https://images.unsplash.com/photo-1491528323818-fdd1faba62cc?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                    alt="" />
+                                <!-- User 2 -->
+                                <img class="inline-block w-10 h-10 rounded-full ring-2 ring-white"
+                                    src="https://images.unsplash.com/photo-1550525811-e5869dd03032?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                    alt="" />
+                                <!-- User 3 -->
+                                <div
+                                    class="inline-flex w-10 h-10 items-center justify-center rounded-full ring-2 ring-white bg-[#2D4B9B] text-white">
+                                    <span class="text-xs font-semibold leading-none">AB</span>
+                                </div>
+                                <!-- Extra count -->
+                                <div
+                                    class="inline-flex w-10 h-10 items-center justify-center rounded-full ring-2 ring-white bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors">
+                                    <span class="text-xs font-bold leading-none">+3</span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Avatar Group Wrapper --&gt;
+&lt;div class="flex -space-x-3 cursor-pointer"&gt;
+    &lt;!-- Com Imagem --&gt;
+    &lt;img class="w-10 h-10 rounded-full ring-2 ring-white" src="url" alt=""/&gt;
+    
+    &lt;!-- Com Iniciais (Azul GOINFRA) --&gt;
+    &lt;div class="inline-flex w-10 h-10 items-center justify-center rounded-full ring-2 ring-white bg-[#2D4B9B] text-white"&gt;
+        &lt;span class="text-xs font-semibold"&gt;AB&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Indicador de restantes (+3) --&gt;
+    &lt;div class="inline-flex w-10 h-10 items-center justify-center rounded-full ring-2 ring-white bg-slate-100 text-slate-500"&gt;
+        &lt;span class="text-xs font-bold"&gt;+3&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

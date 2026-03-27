@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Guia de Implementação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code { font-family: 'Fira Code', monospace; }
+        .token-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-background-dark text-slate-900 dark:text-slate-100">
+    <div class="doc-layout">
+        <main class="doc-main max-w-4xl mx-auto py-12 px-6">
+            <header class="mb-12 border-b border-slate-200 pb-8 hover:border-brand-primary/30 transition-colors">
+                <span class="text-xs font-black text-brand-primary uppercase tracking-widest mb-2 block">Guia de Desenvolvimento</span>
+                <h1 class="text-4xl font-black text-[#0C7530] tracking-tight mb-4">Manual de Implementação</h1>
+                <p class="text-slate-500 text-lg leading-relaxed">Orientações para desenvolvedores sobre como instalar e utilizar os componentes do Design System em projetos externos.</p>
+            </header>
+
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
+                    <span class="size-8 bg-[#00B140] text-white rounded-lg flex items-center justify-center text-sm">1</span>
+                    Tecnologias Base
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+                        <h3 class="font-black text-brand-primary mb-2 uppercase text-xs">Framework</h3>
+                        <p class="text-sm font-semibold">Angular 17+ / 19</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Standalone & Signals</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+                        <h3 class="font-black text-brand-primary mb-2 uppercase text-xs">Estilização</h3>
+                        <p class="text-sm font-semibold">Tailwind CSS 3.4+</p>
+                        <p class="text-[10px] text-slate-400 mt-1">Utility First</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+                        <h3 class="font-black text-brand-primary mb-2 uppercase text-xs">Ícones</h3>
+                        <p class="text-sm font-semibold">Lucide Icons</p>
+                        <p class="text-[10px] text-slate-400 mt-1">SVG Dinâmico</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
+                    <span class="size-8 bg-[#00B140] text-white rounded-lg flex items-center justify-center text-sm">2</span>
+                    Configuração do Tailwind
+                </h2>
+                <p class="text-slate-600 mb-6 text-sm">É essencial sincronizar as cores institucionais no arquivo <code>tailwind.config.js</code> do seu projeto:</p>
+                <div class="relative group">
+                    <pre class="bg-slate-900 text-slate-300 p-6 rounded-xl overflow-x-auto text-xs leading-relaxed border border-slate-800 shadow-2xl">
+<code><span class="text-slate-500">// tailwind.config.js</span>
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        <span class="text-emerald-400">"brand-primary"</span>: <span class="text-amber-400">"#00B140"</span>,    <span class="text-slate-500">// Verde GOINFRA (GO)</span>
+        <span class="text-emerald-400">"brand-secondary"</span>: <span class="text-amber-400">"#2D4B9B"</span>,  <span class="text-slate-500">// Azul (INFRA)</span>
+        <span class="text-emerald-400">"brand-gold"</span>: <span class="text-amber-400">"#FDE100"</span>,       <span class="text-slate-500">// Amarelo bandeira</span>
+      }
+    }
+  }
+}</code></pre>
+                </div>
+            </section>
+
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
+                    <span class="size-8 bg-[#00B140] text-white rounded-lg flex items-center justify-center text-sm">3</span>
+                    Uso de Componentes Standalone
+                </h2>
+                <p class="text-slate-600 mb-6 text-sm">Importe os componentes desejados diretamente no seu componente pai:</p>
+                <div class="relative group">
+                    <pre class="bg-slate-900 text-slate-300 p-6 rounded-xl overflow-x-auto text-xs leading-relaxed border border-slate-800 shadow-2xl">
+<code><span class="text-purple-400">@Component</span>({
+  standalone: <span class="text-amber-400">true</span>,
+  imports: [CursosTrilhaCardComponent], <span class="text-slate-500">// Importação do DS</span>
+  template: <span class="text-emerald-400">`
+    &lt;app-cursos-trilha-card 
+      title="Agilidade no Serviço Público"
+      [eventsCount]="12"
+      [hoursCount]="45"
+    /&gt;
+  `</span>
+})</code></pre>
+                </div>
+            </section>
+
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
+                    <span class="size-8 bg-[#00B140] text-white rounded-lg flex items-center justify-center text-sm">4</span>
+                    Passo a Passo (Dev Mode)
+                </h2>
+                <div class="space-y-4 text-sm text-slate-600">
+                    <div class="flex items-start gap-4 p-4 bg-slate-100 rounded-lg">
+                        <span class="font-black text-brand-primary">01</span>
+                        <div>
+                            <p class="font-bold">Instale o Tailwind:</p>
+                            <code>npm install -D tailwindcss postcss autoprefixer</code>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-slate-100 rounded-lg">
+                        <span class="font-black text-brand-primary">02</span>
+                        <p>Configure os <strong>Tokens de Cores</strong> (Seção 2) no tailwind.config.js.</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-slate-100 rounded-lg">
+                        <span class="font-black text-brand-primary">03</span>
+                        <p>Adicione o script do <strong>Lucide Icons</strong> no index.html do seu app.</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-slate-100 rounded-lg">
+                        <span class="font-black text-brand-primary">04</span>
+                        <p>Copie os arquivos <strong>.ts</strong> de <code>styleguide_angular/src/app/components/cursos-cards</code> para o seu projeto.</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-slate-100 rounded-lg border-2 border-brand-primary/20">
+                        <span class="font-black text-brand-primary">05</span>
+                        <p>Rode <code>npm start</code> e importe os componentes no array de <strong>imports</strong> do seu standalone component.</p>
+                    </div>
+                </div>
+            </section>
+                <p class="text-[10px] font-black uppercase text-brand-primary tracking-widest">
+                    GOINFRA · Governo de Goiás — Design Ops
+                </p>
+            </footer>
+        </main>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

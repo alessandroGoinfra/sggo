@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Toasts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Notificações (Toasts)</h1>
+                <p class="doc-subtitle">Pequenas mensagens flutuantes e não intrusivas para feedback rápido ao usuário
+                    (Padrão Penguin UI/GOINFRA).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Variantes de Status</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex-col gap-4 p-8 bg-slate-50 relative z-0">
+
+                            <!-- Success Toast -->
+                            <div
+                                class="max-w-sm w-full bg-white shadow-lg rounded-xl border border-slate-200 pointer-events-auto flex ring-1 ring-black ring-opacity-5">
+                                <div class="flex-shrink-0 bg-[#10B981] w-1.5 rounded-l-xl"></div>
+                                <div class="flex-1 w-0 p-4">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 pt-0.5 text-[#10B981]">
+                                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                        </div>
+                                        <div class="ml-3 w-0 flex-1">
+                                            <p class="text-sm font-bold text-slate-800">Sucesso!</p>
+                                            <p class="mt-1 text-sm text-slate-500">O processo foi salvo e enviado para
+                                                análise.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex border-l border-slate-100">
+                                    <button
+                                        class="w-full border border-transparent rounded-none rounded-r-xl p-4 flex items-center justify-center text-sm font-medium text-slate-400 hover:text-slate-500 hover:bg-slate-50 transition-colors">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Error Toast -->
+                            <div
+                                class="max-w-sm w-full bg-white shadow-lg rounded-xl border border-slate-200 pointer-events-auto flex ring-1 ring-black ring-opacity-5 mt-4">
+                                <div class="flex-shrink-0 bg-[#00B140] w-1.5 rounded-l-xl"></div>
+                                <div class="flex-1 w-0 p-4">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 pt-0.5 text-[#00B140]">
+                                            <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                                        </div>
+                                        <div class="ml-3 w-0 flex-1">
+                                            <p class="text-sm font-bold text-[#00B140]">Falha de Conexão</p>
+                                            <p class="mt-1 text-sm text-slate-500">Não foi possível acessar o banco de
+                                                dados da autuação.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex border-l border-slate-100">
+                                    <button
+                                        class="w-full border border-transparent rounded-none rounded-r-xl p-4 flex items-center justify-center text-sm font-medium text-slate-400 hover:text-slate-500 hover:bg-slate-50 transition-colors">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Toast Template --&gt;
+&lt;div class="max-w-sm w-full bg-white shadow-lg rounded-xl border border-slate-200 flex"&gt;
+    &lt;!-- Indicador de Cor (Ex: Sucesso #10B981) --&gt;
+    &lt;div class="flex-shrink-0 bg-[#10B981] w-1.5 rounded-l-xl"&gt;&lt;/div&gt;
+    &lt;div class="flex-1 p-4"&gt;
+        &lt;div class="flex items-start"&gt;
+            &lt;i data-lucide="check-circle-2" class="text-[#10B981]"&gt;&lt;/i&gt;
+            &lt;div class="ml-3"&gt;
+                &lt;p class="text-sm font-bold text-slate-800"&gt;Título&lt;/p&gt;
+                &lt;p class="mt-1 text-sm text-slate-500"&gt;Mensagem descritiva do toast.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="flex border-l border-slate-100"&gt;
+        &lt;button class="p-4 text-slate-400 hover:bg-slate-50 rounded-r-xl"&gt;
+            &lt;i data-lucide="x" class="w-4 h-4"&gt;&lt;/i&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

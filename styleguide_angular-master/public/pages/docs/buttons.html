@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP Styleguide - Botões (Buttons)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Botões (Buttons)</h1>
+                <p class="doc-subtitle">Ações interativas do sistema, projetadas para clareza visual e conformidade com
+                    alvos de toque.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Variações</h2>
+                <div class="doc-variant-table">
+                    <!-- Principal -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="sgp-btn sgp-btn--primary">
+                                <i data-lucide="save" class="w-5 h-5"></i> Salvar Alterações
+                            </button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="sgp-btn sgp-btn--primary"&gt;
+    &lt;i data-lucide="save"&gt;&lt;/i&gt; Salvar Alterações
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Highlight -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="sgp-btn sgp-btn--highlight">
+                                <i data-lucide="shield" class="w-5 h-5"></i> Gestão de Perfis
+                            </button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="sgp-btn sgp-btn--highlight"&gt;
+    &lt;i data-lucide="shield"&gt;&lt;/i&gt; Gestão de Perfis
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Neutral / Cancel -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="sgp-btn sgp-btn--neutral">
+                                <i data-lucide="x" class="w-5 h-5"></i> Cancelar Operação
+                            </button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="sgp-btn sgp-btn--neutral"&gt;
+    &lt;i data-lucide="x"&gt;&lt;/i&gt; Cancelar Operação
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Ghost / Add -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="sgp-btn sgp-btn--ghost">
+                                <i data-lucide="plus-circle" class="w-6 h-6"></i> Adicionar Nova Regra
+                            </button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="sgp-btn sgp-btn--ghost"&gt;
+    &lt;i data-lucide="plus-circle"&gt;&lt;/i&gt; Adicionar Nova Regra
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Semantic Success -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="sgp-btn sgp-btn--success">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i> Confirmar
+                            </button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="sgp-btn sgp-btn--success"&gt;
+    &lt;i data-lucide="check-circle"&gt;&lt;/i&gt; Confirmar
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Semantic Danger -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="sgp-btn sgp-btn--danger">
+                                <i data-lucide="trash-2" class="w-5 h-5"></i> Excluir Registro
+                            </button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="sgp-btn sgp-btn--danger"&gt;
+    &lt;i data-lucide="trash-2"&gt;&lt;/i&gt; Excluir Registro
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-skeleton" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Estados de Carregamento (Skeleton)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-btn sgp-skeleton w-40"></div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Button Skeleton --&gt;
+&lt;div class="sgp-btn sgp-skeleton w-40"&gt;&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-props" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Props / Classes Disponíveis</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-lg overflow-hidden shadow-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500">Classe</th>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500">Descrição</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-sans text-sm">
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-btn</td>
+                                <td class="px-6 py-4">Classe base. Garante altura de 44px (touch-friendly) e alinhamento
+                                    central.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-btn--primary</td>
+                                <td class="px-6 py-4">Botão principal (verde institucional GOINFRA). Para chamadas principais à ação
+                                    (Salvar, Enviar).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-btn--highlight</td>
+                                <td class="px-6 py-4">Botão de destaque (amarelo / ouro da identidade). Uso: Navegação ou categorias
+                                    premium.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-btn--neutral</td>
+                                <td class="px-6 py-4">Botão neutro/cancelar. Para ações secundárias ou de recuo.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-btn--ghost</td>
+                                <td class="px-6 py-4">Botão sem fundo. Para ações de baixa hierarquia ou "Adicionar"
+                                    dentro de seções.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

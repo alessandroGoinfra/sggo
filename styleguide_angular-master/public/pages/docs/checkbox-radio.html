@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Checkbox & Radio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Checkbox & Radio Customizados</h1>
+                <p class="doc-subtitle">Substituição das caixas nativas do navegador por visuais institucionais
+                    consistentes usando Tailwind Forms.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Variantes Visuais</h2>
+                <div class="doc-variant-table">
+                    <!-- Checkbox -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full flex-col items-start gap-4">
+
+                            <label for="checkbox-1" class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" id="checkbox-1"
+                                    class="w-5 h-5 border-slate-300 rounded text-[#00B140] focus:ring-[#00B140] transition-colors"
+                                    checked>
+                                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900">Termos lidos
+                                    e aceitos</span>
+                            </label>
+
+                            <label for="checkbox-2" class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" id="checkbox-2"
+                                    class="w-5 h-5 border-slate-300 rounded text-[#00B140] focus:ring-[#00B140] transition-colors">
+                                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900">Receber
+                                    notificações</span>
+                            </label>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Necessário plugin @tailwindcss/forms configurado --&gt;
+&lt;label class="flex items-center gap-3 cursor-pointer group"&gt;
+    &lt;input type="checkbox" class="w-5 h-5 border-slate-300 rounded text-[#00B140] focus:ring-[#00B140] transition-colors"&gt;
+    &lt;span class="text-sm font-medium text-slate-700 group-hover:text-slate-900"&gt;Label&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Radio -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full flex-col items-start gap-4">
+
+                            <label for="radio-1" class="flex items-center gap-3 cursor-pointer group">
+                                <input type="radio" name="radio-group-1" id="radio-1"
+                                    class="w-5 h-5 border-slate-300 text-[#2D4B9B] focus:ring-[#2D4B9B] transition-colors"
+                                    checked>
+                                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900">Opção
+                                    Institucional 1</span>
+                            </label>
+
+                            <label for="radio-2" class="flex items-center gap-3 cursor-pointer group">
+                                <input type="radio" name="radio-group-1" id="radio-2"
+                                    class="w-5 h-5 border-slate-300 text-[#2D4B9B] focus:ring-[#2D4B9B] transition-colors">
+                                <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900">Opção
+                                    Institucional 2</span>
+                            </label>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Radio (Azul GOINFRA) --&gt;
+&lt;label class="flex items-center gap-3 cursor-pointer group"&gt;
+    &lt;input type="radio" name="grupo" class="w-5 h-5 border-slate-300 text-[#2D4B9B] focus:ring-[#2D4B9B]"&gt;
+    &lt;span class="text-sm font-medium text-slate-700 group-hover:text-slate-900"&gt;Label&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

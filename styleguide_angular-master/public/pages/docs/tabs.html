@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Abas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--neutral-300);
+            gap: 24px;
+        }
+
+        .tab-item {
+            padding: 12px 4px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .tab-item:hover {
+            color: var(--brand-primary);
+        }
+
+        .tab-item--active {
+            color: var(--brand-primary);
+            border-bottom-color: var(--brand-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Abas (Tabs)</h1>
+                <p class="doc-subtitle">Navegação contextual para organização de conteúdo em sub-seções.</p>
+            </header>
+
+            <section class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Estados</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-header">
+                        <span>Visual</span>
+                        <span>Código HTML</span>
+                    </div>
+
+                    <!-- Active Tab -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <nav class="tabs">
+                                <div class="tab-item tab-item--active">Visualização Ativa</div>
+                            </nav>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn">Copy</button>
+                            <pre class="doc-code"><code>&lt;nav class="tabs"&gt;
+    &lt;div class="tab-item tab-item--active"&gt;Visão Ativa&lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Normal Tab -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <nav class="tabs">
+                                <div class="tab-item">Visualização Inativa</div>
+                            </nav>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn">Copy</button>
+                            <pre class="doc-code"><code>&lt;nav class="tabs"&gt;
+    &lt;div class="tab-item"&gt;Visão Inativa&lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Identidade Visual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f4fbf7",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                        "gold": "#FDE100",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="doc-layout">
+
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Identidade Visual</h1>
+                <p class="doc-subtitle">Diretrizes da identidade GOINFRA e do Governo do Estado de Goiás.</p>
+            </header>
+
+            <section id="logos" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Logotipos Oficiais</h2>
+                <div class="doc-preview !block">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div
+                            class="flex flex-col items-center gap-4 p-8 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="w-48 h-24 bg-white shadow-sm rounded flex items-center justify-center p-4">
+                                <span class="font-black text-xl tracking-tight"><span style="color: var(--brand-primary)">GO</span><span style="color: var(--brand-secondary)">INFRA</span></span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-500 uppercase">Assinatura principal (clara)</p>
+                        </div>
+                        <div
+                            class="flex flex-col items-center gap-4 p-8 bg-black rounded-xl border border-slate-800">
+                            <div class="w-48 h-24 bg-transparent flex items-center justify-center p-4">
+                                <span class="font-black text-xl tracking-tight"><span style="color: var(--brand-primary)">GO</span><span style="color: #5B7FD4">INFRA</span></span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Versão sobre fundo escuro</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="paleta-institucional" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Paleta de Cores (Oficial)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-32 w-full" style="background-color: var(--brand-primary)"></div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-4">Verde (GO)</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500 font-medium">HEX</span>
+                                    <span class="font-mono font-bold">#00B140</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500 font-medium">RGB</span>
+                                    <span class="font-mono">0, 177, 64</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-32 w-full" style="background-color: var(--brand-secondary)"></div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-4">Azul (INFRA)</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500 font-medium">HEX</span>
+                                    <span class="font-mono font-bold">#2D4B9B</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500 font-medium">RGB</span>
+                                    <span class="font-mono">45, 75, 155</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-32 w-full" style="background-color: var(--brand-gold)"></div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-4">Amarelo (bandeira)</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500 font-medium">HEX</span>
+                                    <span class="font-mono font-bold">#FDE100</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-500 font-medium">RGB</span>
+                                    <span class="font-mono">253, 225, 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tipografia" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Tipografia Oficial</h2>
+                <div class="bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Arial Regular -->
+                        <div class="flex flex-col gap-2">
+                            <span class="text-4xl font-normal" style="font-family: Arial, sans-serif;">Aa</span>
+                            <h3 class="font-bold text-slate-900">Arial Regular</h3>
+                            <p class="text-xs text-slate-500">Textos regulares, legendas e notas.</p>
+                        </div>
+                        <!-- Arial Italic -->
+                        <div class="flex flex-col gap-2">
+                            <span class="text-4xl italic" style="font-family: Arial, sans-serif;">Aa</span>
+                            <h3 class="font-bold text-slate-900">Arial Italic</h3>
+                            <p class="text-xs text-slate-500">Eventuais destaques textuais.</p>
+                        </div>
+                        <!-- Arial Bold -->
+                        <div class="flex flex-col gap-2">
+                            <span class="text-4xl font-bold" style="font-family: Arial, sans-serif;">Aa</span>
+                            <h3 class="font-bold text-slate-900">Arial Bold</h3>
+                            <p class="text-xs text-slate-500">Eventuais destaques textuais.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../pages/docs/doc-layout.js"></script>
+</body>
+
+</html>

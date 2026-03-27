@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GOINFRA - Gestão de Acessos</title>
+    <link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/doc-styles.css"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-main": "#00B140",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "feedback-success": "#10B981",
+                        "feedback-error": "#EF4444",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* 1. Base Design Tokens */
+        :root {
+            --brand-primary: #00B140;
+            --brand-secondary: #FDE100;
+            --brand-main: var(--brand-primary);
+            --text-primary: #1A202C;
+            --text-secondary: #4A5568;
+            --neutral-300: #E2E8F0;
+            --spacing-xxs: 4px;
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --radius-md: 0.5rem;
+            --radius-pill: 9999px;
+            --switch-width: 44px;
+            --switch-height: 24px;
+            --switch-knob-size: 20px;
+            --switch-bg-off: var(--neutral-300);
+            --switch-bg-on: var(--brand-primary);
+            --switch-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 2. Standard Components (BEM) */
+        .admin-card {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: white;
+            border: 1px solid var(--neutral-300);
+            border-radius: var(--radius-md);
+            gap: var(--spacing-sm);
+        }
+
+        .admin-card__icon-container {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #E8F8EF;
+            /* Light primary tint */
+            border-radius: var(--radius-md);
+            color: var(--brand-primary);
+            flex-shrink: 0;
+        }
+
+        .admin-card__content {
+            flex: 1;
+        }
+
+        .admin-card__header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-xxs);
+        }
+
+        .admin-card__title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .admin-card__badge {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .admin-card__description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .ui-switch {
+            width: var(--switch-width);
+            height: var(--switch-height);
+            background-color: var(--switch-bg-off);
+            border-radius: var(--radius-pill);
+            border: none;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .ui-switch[aria-checked="true"] {
+            background-color: var(--switch-bg-on);
+        }
+
+        .ui-switch__knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: var(--switch-knob-size);
+            height: var(--switch-knob-size);
+            background: white;
+            border-radius: 50%;
+            box-shadow: var(--switch-shadow);
+            transition: transform 0.2s;
+        }
+
+        .ui-switch[aria-checked="true"] .ui-switch__knob {
+            transform: translateX(20px);
+        }
+
+        .touch-target {
+            min-height: 44px;
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Legacy compatibility and utilities */
+        .dark .admin-card {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .dark .ui-switch {
+            background-color: #334155;
+        }
+
+        .dark .ui-switch[aria-checked="true"] {
+            background-color: var(--brand-primary);
+        }
+
+        .dark .admin-card__icon-container {
+            background: rgba(158, 24, 48, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-surface-background-light dark:bg-surface-background-dark font-body text-slate-900 dark:text-slate-100">
+    <div
+        class="relative flex h-auto min-h-screen w-full flex-col bg-surface-background-light dark:bg-surface-background-dark overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 md:px-10 py-4">
+                <div class="flex items-center gap-xs">
+                    <a href="painel-controle.html"
+                        class="flex items-center gap-xs text-brand-main hover:opacity-80 transition-opacity">
+                        <div
+                            class="size-8 flex items-center justify-center bg-brand-main/10 rounded-lg text-brand-main">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-text-primary dark:text-white text-lg font-bold leading-tight tracking-tight">
+                            GOINFRA — Gestão</h2>
+                    </a>
+                    <label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+                        <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                            <div
+                                class="text-slate-500 dark:text-slate-400 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg">
+                                <i data-lucide="search" class="w-5 h-5"></i>
+                            </div>
+                            <input
+                                class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-0 h-full placeholder:text-slate-500 px-4 rounded-r-lg text-sm font-normal"
+                                placeholder="Buscar permissões..." value="" />
+                        </div>
+                    </label>
+                </div>
+                <div class="flex flex-1 justify-end gap-sm items-center">
+                    <nav class="hidden lg:flex items-center gap-sm">
+                        <a class="text-text-secondary dark:text-slate-300 text-sm font-medium hover:text-brand-main transition-colors"
+                            href="#">Usuários</a>
+                        <a class="text-brand-main text-sm font-bold border-b-2 border-brand-main py-4"
+                            href="perfis-listagem.html">Perfis</a>
+                        <a class="text-text-secondary dark:text-slate-300 text-sm font-medium hover:text-brand-main transition-colors"
+                            href="#">Sistemas</a>
+                        <a class="text-text-secondary dark:text-slate-300 text-sm font-medium hover:text-brand-main transition-colors"
+                            href="logs-auditoria.html">Auditoria</a>
+                    </nav>
+                    <div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDj0qI8JfhB6_2ImD3h8kg2ARiP5kqbodNV_tLqegucSoFb6btc3LearA3RcO7WmLdelVAcv_62oTujbkjFcq3siiAIzoajELRCnsLWfv-NHAtGX5oAErgEnw0IsFBD7_IQBtVNPjNh_dcfJfL0tqDR3a8sVW5FYVrV-Oa8MkzdPi0loAkqWkdMzcf7LAnXs36uYPJ6off1UFqMg6GdV1wPDOOXdVTIhmguzz4eFt6C9PLRSogvIXIobwCyrEVW5f1hn5YwKBsi4Yuf");'>
+                    </div>
+                </div>
+            </header>
+            <main class="flex flex-1 flex-col lg:flex-row">
+                <aside
+                    class="w-full lg:w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-8">
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-slate-400 text-xs font-bold uppercase tracking-widest">Gestão de Acessos</h3>
+                        <nav class="flex flex-col gap-1">
+                            <a class="flex items-center gap-xs px-3 py-2 rounded-lg text-text-secondary dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="painel-controle.html">
+                                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                                <span class="text-sm font-medium">Painel de Controle</span>
+                            </a>
+                            <a class="flex items-center gap-xs px-3 py-2 rounded-lg bg-brand-main/10 text-brand-main"
+                                href="perfis-listagem.html">
+                                <i data-lucide="shield" class="w-5 h-5"></i>
+                                <span class="text-sm font-bold">Gestão de Perfis</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="usuarios-listagem.html">
+                                <i data-lucide='users' class='text-xl w-5 h-5 inline-block'></i>
+                                <span class="text-sm font-medium">Controle de Usuários</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="#">
+                                <i data-lucide="network" class="w-5 h-5"></i>
+                                <span class="text-sm font-medium">Unidades Administrativas</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="perfis-politicas.html">
+                                <i data-lucide='scale' class='text-xl w-5 h-5 inline-block'></i>
+                                <span class="text-sm font-medium">Perfis e Políticas</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="#">
+                                <i data-lucide="settings" class="w-5 h-5"></i>
+                                <span class="text-sm font-medium">Configurações</span>
+                            </a>
+                        </nav>
+                    </div>
+                    <div class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <div class="bg-brand-primary/5 rounded-xl p-4">
+                            <p class="text-slate-900 dark:text-white text-sm font-bold">Segurança do Sistema</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">Conformidade com a LGPD ativa</p>
+                            <div class="flex items-center gap-2 mt-3">
+                                <div class="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="bg-brand-primary h-full w-4/5"></div>
+                                </div>
+                                <span class="text-xs font-bold text-brand-primary text-nowrap">80% Auditado</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                <div class="flex-1 flex flex-col p-4 md:p-8 gap-8 w-full">
+                    <div class="flex flex-col gap-6">
+                        <nav class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                            <a class="hover:text-brand-primary" href="#">Início</a>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary"></i>
+                            <a class="hover:text-brand-main transition-colors" href="#">Gestão de Perfis</a>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary"></i>
+                            <span class="text-text-primary font-bold">Configuração de Atribuições</span>
+                        </nav>
+                        <div class="flex flex-wrap items-center justify-between gap-6">
+                            <div class="admin-card w-full">
+                                <div class="admin-card__icon-container">
+                                    <i data-lucide="shield-check" class="w-6 h-6" stroke-width="2"></i>
+                                </div>
+                                <div class="admin-card__content">
+                                    <div class="admin-card__header">
+                                        <h1 class="admin-card__title">Administrador Regional</h1>
+                                        <span
+                                            class="admin-card__badge bg-neutral-100 dark:bg-slate-700 px-2 py-0.5 rounded">UNIDADE
+                                            ADMINISTRATIVA</span>
+                                    </div>
+                                    <p class="admin-card__description">Controle administrativo e operacional restrito à
+                                        unidade regional e órgãos vinculados.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-sm w-full sm:w-auto">
+                                <button
+                                    class="flex-1 sm:flex-initial px-md h-11 bg-neutral-300 dark:bg-slate-800 text-text-secondary dark:text-slate-300 rounded-lg text-sm font-bold hover:bg-slate-200 transition-colors flex items-center justify-center gap-xs">
+                                    <i data-lucide="x" class="w-5 h-5"></i> Cancelar
+                                </button>
+                                <button
+                                    class="flex-1 sm:flex-initial px-md h-11 bg-brand-main text-white rounded-lg text-sm font-bold hover:opacity-90 transition-shadow shadow-md flex items-center justify-center gap-xs">
+                                    <i data-lucide="save" class="w-5 h-5"></i> Salvar Alterações
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 flex flex-col gap-8">
+                            <section>
+                                <div class="flex items-center justify-between mb-sm">
+                                    <h3
+                                        class="text-lg font-bold text-text-primary dark:text-white flex items-center gap-sm">
+                                        <i data-lucide="shield-check" class="w-6 h-6 text-brand-main"
+                                            stroke-width="2"></i> Poder
+                                        de Delegar Acessos
+                                    </h3>
+                                    <span
+                                        class="text-xs text-text-secondary dark:text-slate-400 font-bold italic">Sincronizado
+                                        com Normativa GOINFRA</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div
+                                        class="bg-white dark:bg-slate-900 p-md rounded-xl border border-neutral-300 dark:border-slate-800 shadow-sm flex flex-col h-full">
+                                        <div class="flex items-center justify-between mb-sm">
+                                            <div class="p-xs bg-blue-50 dark:bg-blue-900/30 rounded-lg text-brand-main">
+                                                <i data-lucide="server" class="w-6 h-6" stroke-width="2"></i>
+                                            </div>
+                                            <span
+                                                class="bg-emerald-100 text-feedback-success dark:bg-emerald-900/40 dark:text-emerald-400 px-2 py-1 rounded text-[10px] font-bold uppercase">Autorizado</span>
+                                        </div>
+                                        <h4 class="text-text-primary dark:text-white font-bold text-base mb-xxs">
+                                            Sistemas
+                                            Permitidos: SIDA e Regularize</h4>
+                                        <p
+                                            class="text-text-secondary dark:text-slate-400 text-sm mb-sm flex-grow font-medium">
+                                            Define
+                                            quais sistemas este perfil pode conceder acesso a outros usuários da
+                                            unidade.</p>
+                                        <div class="space-y-3">
+                                            <div
+                                                class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+                                                <div class="flex items-center gap-3">
+                                                    <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i>
+                                                    <span class="text-sm font-medium">SIDA (Inscrição e Dívida)</span>
+                                                </div>
+                                                <span class="text-xs text-slate-400">Pleno</span>
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+                                                <div class="flex items-center gap-3">
+                                                    <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i>
+                                                    <span class="text-sm font-medium">Regularize</span>
+                                                </div>
+                                                <span class="text-xs text-slate-400">Gestão Local</span>
+                                            </div>
+                                            <div
+                                                class="flex items-center justify-between p-3 bg-slate-100 dark:bg-slate-800/30 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 opacity-60">
+                                                <div class="flex items-center gap-3">
+                                                    <i data-lucide="circle-dashed" class="w-5 h-5 text-slate-400"></i>
+                                                    <span class="text-sm font-medium">Sistemas de RH</span>
+                                                </div>
+                                                <span class="text-xs text-slate-400">Sem Acesso</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-full">
+                                        <div class="flex items-center justify-between mb-6">
+                                            <div
+                                                class="p-2 bg-purple-50 dark:bg-purple-900/30 rounded-lg text-purple-700">
+                                                <i data-lucide="map" class="w-6 h-6" stroke-width="2"></i>
+                                            </div>
+                                            <span
+                                                class="bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-400 px-2 py-1 rounded text-[10px] font-bold uppercase">Abrangência
+                                                Restrita</span>
+                                        </div>
+                                        <h4 class="text-slate-900 dark:text-white font-bold text-base mb-2">Abrangência:
+                                            Apenas 1ª Região</h4>
+                                        <p
+                                            class="text-slate-700 dark:text-slate-400 text-sm mb-6 flex-grow font-medium">
+                                            Especifica
+                                            as unidades geográficas (Unidades e Equipes) sob gestão deste perfil.</p>
+                                        <div
+                                            class="relative w-full h-32 mb-4 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800">
+                                            <div class="absolute inset-0 bg-slate-100 dark:bg-slate-800"
+                                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDrFbDSrtjMTATYHbXFTMk4FN59YU3QEzTmSDSz1yCB1haZ8CEVgOJNdjQfLHwOYmL9IoK-_fQPuC3ZFg83e6k3pdCRts3zXgUZHTpq070vnAp5-Y-aE_nJgVeU8-nRE6332TfELq8qaJGoaR12Kyty14qY9O9o-7YQZLLuTsQ4fWV5tDddcmJgY0yY2JhWmJrfWfHtLGWFCI1fQDM1pF73emQOPzkRmnAabqceem2zlKtYf5DBUH1fp5sTHwd7Lq8EZCM8Mq2YdO_M"); background-size: cover; filter: grayscale(1); opacity: 0.4;'>
+                                            </div>
+                                            <div class="absolute inset-0 flex items-center justify-center">
+                                                <div
+                                                    class="bg-white dark:bg-slate-900 px-4 py-2 rounded-full shadow-lg flex items-center gap-3 border border-brand-primary/20">
+                                                    <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                                                    <span
+                                                        class="text-xs font-bold text-slate-800 dark:text-slate-200">Unidade
+                                                        1ª Região (Ativa)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-wrap gap-3">
+                                            <span
+                                                class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full border border-primary/20">DF</span>
+                                            <span
+                                                class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full border border-primary/20">GO</span>
+                                            <span
+                                                class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full border border-primary/20">MT</span>
+                                            <span
+                                                class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-400 text-xs font-medium rounded-full flex items-center gap-1">
+                                                <i data-lucide="lock" class="w-4 h-4"></i> 2ª Região
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section
+                                class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                                <div
+                                    class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex items-center justify-between">
+                                    <h3 class="font-bold text-slate-900 dark:text-white">Configuração de Atribuições do
+                                        Perfil</h3>
+                                    <button
+                                        class="text-sm font-bold text-brand-primary hover:text-brand-primary-dark flex items-center gap-2 transition-colors">
+                                        <i data-lucide="plus-circle" class="w-6 h-6" stroke-width="2"></i> Adicionar
+                                        Regra
+                                    </button>
+                                </div>
+                                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <div
+                                        class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                                        <div class="flex gap-xs items-center">
+                                            <div class="p-2.5 bg-brand-main/10 text-brand-main rounded-xl shrink-0">
+                                                <i data-lucide="user-plus" class="w-6 h-6" stroke-width="2"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-xs mb-xxs">
+                                                    <h4 class="font-bold text-text-primary dark:text-white text-sm">
+                                                        Criação
+                                                        de Sub-contas</h4>
+                                                    <span
+                                                        class="text-[10px] font-black uppercase text-feedback-success dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/40 px-2 py-1 rounded">Ativo</span>
+                                                </div>
+                                                <p class="text-xs text-text-secondary dark:text-slate-400 font-medium">
+                                                    Capacidade de
+                                                    criar usuários padrão dentro da Unidade Administrativa.</p>
+                                            </div>
+                                        </div>
+                                        <div class="touch-target">
+                                            <div class="relative inline-block h-6">
+                                                <input type="checkbox" id="attr-1" class="sr-only switch-input" checked>
+                                                <div class="switch-track" onclick="this.previousElementSibling.click()">
+                                                    <div class="switch-knob"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                                        <div class="flex gap-4 items-center">
+                                            <div
+                                                class="p-2.5 bg-brand-primary/10 text-brand-primary rounded-xl shrink-0">
+                                                <i data-lucide="gavel" class="w-6 h-6" stroke-width="2"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-3 mb-1">
+                                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">
+                                                        Alteração de Normativas</h4>
+                                                    <span
+                                                        class="px-2 py-1 bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-400 text-[10px] font-bold rounded uppercase">Restrito</span>
+                                                </div>
+                                                <p class="text-xs text-slate-700 dark:text-slate-400 font-medium">
+                                                    Restrição de
+                                                    Alçada: Não possui permissão para alterar regras de negócio de nível
+                                                    central.</p>
+                                            </div>
+                                        </div>
+                                        <div class="touch-target">
+                                            <button type="button" role="switch" aria-checked="false" class="ui-switch"
+                                                onclick="handleToggle(this)">
+                                                <span class="ui-switch__knob"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+                                        <div class="flex gap-4 items-center">
+                                            <div
+                                                class="p-2.5 bg-brand-primary/10 text-brand-primary rounded-xl shrink-0">
+                                                <i data-lucide="trash-2" class="w-6 h-6" stroke-width="2"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-3 mb-1">
+                                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">Excluir
+                                                        Logs de Auditoria</h4>
+                                                    <span
+                                                        class="px-2 py-1 bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-400 text-[10px] font-bold rounded uppercase">Restrito</span>
+                                                </div>
+                                                <p class="text-xs text-slate-700 dark:text-slate-400 font-medium">Logs
+                                                    devem ser
+                                                    imutáveis conforme portaria de segurança vigente.</p>
+                                            </div>
+                                        </div>
+                                        <div class="relative inline-block h-6">
+                                            <input type="checkbox" id="attr-3" class="sr-only switch-input">
+                                            <div class="switch-track" onclick="this.previousElementSibling.click()">
+                                                <div class="switch-knob"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="flex flex-col gap-6">
+                            <section
+                                class="bg-slate-100 dark:bg-slate-900/50 border border-neutral-300 dark:border-slate-800 rounded-2xl p-md shadow-sm relative overflow-hidden">
+                                <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-main/5 rounded-full blur-3xl">
+                                </div>
+                                <h3
+                                    class="text-lg font-bold mb-sm text-text-primary dark:text-slate-100 flex items-center gap-sm relative z-10 font-display">
+                                    <i data-lucide="info" class="w-6 h-6 text-brand-main"></i> Resumo do Perfil
+                                </h3>
+                                <div class="space-y-4 relative z-10">
+                                    <div class="flex flex-col gap-xxs">
+                                        <span
+                                            class="text-[10px] text-text-secondary dark:text-slate-400 font-black uppercase tracking-widest">Membros
+                                            Atribuídos</span>
+                                        <p class="text-xl font-black text-text-primary dark:text-white">14
+                                            Administradores
+                                        </p>
+                                    </div>
+                                    <div class="flex flex-col gap-xxs">
+                                        <span
+                                            class="text-[10px] text-text-secondary dark:text-slate-400 font-black uppercase tracking-widest">Política
+                                            Ativa</span>
+                                        <p class="text-sm font-bold text-text-primary dark:text-slate-200">
+                                            Regional_GOINFRA_v2024.1</p>
+                                    </div>
+                                    <div class="flex flex-col gap-xxs">
+                                        <span
+                                            class="text-[10px] text-text-secondary dark:text-slate-400 font-black uppercase tracking-widest">Exigência
+                                            de Segurança</span>
+                                        <div class="flex items-center gap-xs">
+                                            <i data-lucide="shield-check" class="w-6 h-6 text-brand-main"
+                                                stroke-width="2"></i>
+                                            <p class="text-sm font-bold text-text-primary dark:text-white">Token / 2FA
+                                                Obrigatório</p>
+                                        </div>
+                                    </div>
+                                    <hr class="border-neutral-300 dark:border-slate-800 my-xs" />
+                                    <div class="flex flex-col gap-xxs">
+                                        <span
+                                            class="text-[10px] text-text-secondary dark:text-slate-400 font-black uppercase tracking-widest">Última
+                                            Sincronização</span>
+                                        <div
+                                            class="flex items-center gap-xs text-feedback-success dark:text-emerald-400 text-xs font-bold bg-emerald-50 dark:bg-emerald-900/20 px-sm py-1.5 rounded-full w-fit">
+                                            <i data-lucide="refresh-cw" class="w-6 h-6" stroke-width="2"></i>
+                                            <span>Sincronizado há 12 min</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section
+                                class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6">
+                                <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Hierarquia e
+                                    Restrições</h3>
+                                <div class="space-y-6">
+                                    <div class="relative pl-6 border-l-2 border-primary/30">
+                                        <div
+                                            class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900">
+                                        </div>
+                                        <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">Administrador
+                                            Global</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Poder total de parametrização</p>
+                                    </div>
+                                    <div class="relative pl-6 border-l-2 border-primary">
+                                        <div
+                                            class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-white dark:border-slate-900">
+                                        </div>
+                                        <h4 class="text-sm font-bold text-primary">Administrador Regional</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Gestão da Unidade e Equipes vinculadas</p>
+                                    </div>
+                                    <div class="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800">
+                                        <div
+                                            class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 border-4 border-white dark:border-slate-900">
+                                        </div>
+                                        <h4 class="text-sm font-bold text-slate-400">Chefe de Unidade (Equipe)</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Supervisão de equipe local</p>
+                                    </div>
+                                    <div class="relative pl-6">
+                                        <div
+                                            class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 border-4 border-white dark:border-slate-900">
+                                        </div>
+                                        <h4 class="text-sm font-bold text-slate-400">Usuário Padrão</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Acesso individual conforme lotação</p>
+                                    </div>
+                                </div>
+                            </section>
+                            <section
+                                class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-md border border-blue-100 dark:border-blue-800">
+                                <div class="flex gap-sm">
+                                    <i data-lucide="lightbulb" class="w-6 h-6 text-brand-main" stroke-width="2"></i>
+                                    <div class="flex flex-col gap-xxs">
+                                        <h4
+                                            class="text-sm font-black text-brand-main dark:text-gold uppercase tracking-wide">
+                                            Restrição de Alçada</h4>
+                                        <p
+                                            class="text-xs text-text-secondary dark:text-blue-300 font-medium leading-relaxed">
+                                            O Administrador Regional não pode conceder privilégios superiores ao seu
+                                            próprio nível. Todas as delegações são registradas para auditoria normativa.
+                                        </p>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function handleToggle(button) {
+            const isChecked = button.getAttribute('aria-checked') === 'true';
+            button.setAttribute('aria-checked', !isChecked);
+            console.log(`Status alterado para: ${!isChecked}`);
+        }
+    </script>
+</body>
+
+</html>

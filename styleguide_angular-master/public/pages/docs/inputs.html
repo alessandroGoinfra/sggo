@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Campos (Inputs)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <div class="flex items-center gap-3 mb-2">
+                    <span
+                        class="px-3 py-1 bg-green-100 text-green-700 rounded-md text-xs font-bold uppercase tracking-wide">Redesenhado</span>
+                </div>
+                <h1 class="doc-title">Campos (Inputs)</h1>
+                <p class="doc-subtitle">Campos de entrada de dados totalmente atualizados. Agora estão mais amplos (48px
+                    de altura), com uso suave de sombras, melhor feedback visual ao focar e legibilidade superior.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Variantes Institucionais Base (SGP)</h2>
+                <div class="doc-variant-table">
+                    <!-- Standard Input -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-md space-y-2">
+                                <label for="input-standard" class="block text-sm font-bold text-slate-700 ml-1">Nome
+                                    Completo <span class="text-red-500">*</span></label>
+                                <input type="text" id="input-standard" class="sgp-input"
+                                    placeholder="Ex: João da Silva">
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Input Padrão (SGP) --&gt;
+&lt;div class="space-y-2"&gt;
+    &lt;label class="block text-sm font-bold text-slate-700 ml-1"&gt;Nome Completo&lt;/label&gt;
+    &lt;input type="text" class="sgp-input" placeholder="Ex: João..."&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Input Group (Icon) -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-md space-y-2">
+                                <label class="block text-sm font-bold text-slate-700 ml-1">Buscar Entidade</label>
+                                <div class="sgp-input-group">
+                                    <div class="sgp-input-group__icon">
+                                        <i data-lucide="search" class="w-5 h-5"></i>
+                                    </div>
+                                    <input type="text" class="sgp-input-group__field"
+                                        placeholder="Buscar por CPF, CNPJ ou Nome...">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Grupo de Input com Ícone interno --&gt;
+&lt;div class="sgp-input-group"&gt;
+    &lt;div class="sgp-input-group__icon"&gt;
+        &lt;i data-lucide="search"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;input type="text" class="sgp-input-group__field" placeholder="..."&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Error State -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-md space-y-2">
+                                <label class="block text-sm font-bold text-slate-700 ml-1">Número do Processo</label>
+                                <div class="sgp-input-group sgp-input-group--error">
+                                    <div class="sgp-input-group__icon">
+                                        <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                                    </div>
+                                    <input type="text" class="sgp-input-group__field" value="12345/ABC">
+                                </div>
+                                <p class="text-sm text-red-600 font-medium flex items-center gap-1 ml-1 mt-1">
+                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                    Formato de processo inválido. Tente 1234567.89/2202.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Estado de Erro (.sgp-input-group--error) --&gt;
+&lt;div class="sgp-input-group sgp-input-group--error"&gt;
+    &lt;div class="sgp-input-group__icon"&gt;
+        &lt;i data-lucide="alert-circle"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;input type="text" class="sgp-input-group__field" value="Inválido"&gt;
+&lt;/div&gt;
+&lt;p class="text-sm text-red-600 font-medium mt-1"&gt;Mensagem de erro...&lt;/p&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-modern" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Variantes Modernas (Tailwind)</h2>
+                <div class="doc-variant-table">
+                    <!-- Textarea -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div
+                                class="w-full max-w-md bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+                                <label for="textarea-msg" class="block text-sm font-bold mb-3 text-slate-800">Mensagem
+                                    do Processo</label>
+                                <textarea id="textarea-msg"
+                                    class="py-3 px-4 block w-full border-slate-300 rounded-xl text-sm shadow-sm focus:border-[#2D4B9B] focus:ring-[#2D4B9B] disabled:opacity-50 disabled:pointer-events-none transition-all duration-200 bg-slate-50 focus:bg-white"
+                                    rows="4"
+                                    placeholder="Descreva de forma detalhada o motivo do recurso..."></textarea>
+                                <div class="mt-4 flex justify-between items-center text-xs">
+                                    <p class="text-slate-500 font-medium">Não inclua informações confidenciais.</p>
+                                    <span
+                                        class="text-slate-600 font-mono bg-slate-100 px-2 py-1 rounded-md border border-slate-200 font-bold">0
+                                        / 500</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Textarea Premium com Contador --&gt;
+&lt;div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200"&gt;
+    &lt;label class="block text-sm font-bold mb-3 text-slate-800"&gt;Mensagem&lt;/label&gt;
+    &lt;textarea class="py-3 px-4 w-full border-slate-300 rounded-xl shadow-sm focus:border-[#2D4B9B] focus:ring-[#2D4B9B] bg-slate-50 focus:bg-white transition-all" rows="4"&gt;&lt;/textarea&gt;
+    &lt;div class="mt-4 flex justify-between items-center text-xs"&gt;
+        &lt;p class="text-slate-500 font-medium"&gt;Dica do campo...&lt;/p&gt;
+        &lt;span class="font-mono bg-slate-100 px-2 py-1 rounded-md font-bold"&gt;0 / 500&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Floating Label -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="relative w-full max-w-md">
+                                <input type="email" id="floating-input" class="peer p-4 block w-full border-slate-300 rounded-xl text-sm shadow-sm placeholder:text-transparent focus:border-[#00B140] focus:ring-[#00B140] disabled:opacity-50 disabled:pointer-events-none bg-white
+                                    focus:pt-6 focus:pb-2
+                                    [&:not(:placeholder-shown)]:pt-6 [&:not(:placeholder-shown)]:pb-2
+                                    autofill:pt-6 autofill:pb-2 transition-all duration-200 h-[56px]"
+                                    placeholder="Ex: usuario.exemplo@goinfra.go.gov.br">
+                                <label for="floating-input" class="absolute top-0 start-0 p-4 h-full text-sm font-bold truncate pointer-events-none transition ease-in-out duration-200 border border-transparent peer-disabled:opacity-50 peer-disabled:pointer-events-none
+                                    peer-focus:text-xs peer-focus:-translate-y-1.5 peer-focus:text-[#00B140]
+                                    peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:-translate-y-1.5
+                                    peer-[:not(:placeholder-shown)]:text-slate-500 text-slate-500">E-mail
+                                    Institucional</label>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Input com Floating Label Premium --&gt;
+&lt;div class="relative w-full"&gt;
+    &lt;input type="email" id="floating" class="peer p-4 h-[56px] w-full border-slate-300 rounded-xl text-sm shadow-sm placeholder:text-transparent focus:border-[#00B140] focus:ring-[#00B140] focus:pt-6 focus:pb-2 [&:not(:placeholder-shown)]:pt-6 [&:not(:placeholder-shown)]:pb-2 transition-all" placeholder=" "&gt;
+    &lt;label for="floating" class="absolute top-0 start-0 p-4 h-full text-sm font-bold text-slate-500 pointer-events-none transition-all peer-focus:text-xs peer-focus:-translate-y-1.5 peer-focus:text-[#00B140] peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:-translate-y-1.5"&gt;E-mail&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Input with Inline Button -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-md">
+                                <label for="search-inline"
+                                    class="block text-sm font-bold text-slate-700 mb-2 ml-1">Consulta Rápida</label>
+                                <div
+                                    class="relative flex rounded-xl shadow-sm border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-[#2D4B9B]/20 focus-within:border-[#2D4B9B] transition-all overflow-hidden p-1">
+                                    <input type="text" id="search-inline" name="search-inline"
+                                        class="py-3 px-4 block w-full border-transparent shadow-none text-sm focus:z-10 focus:border-transparent focus:ring-0 disabled:opacity-50 disabled:pointer-events-none bg-transparent transition-colors"
+                                        placeholder="Nº do Processo ou CPF/CNPJ...">
+                                    <button type="button"
+                                        class="py-2.5 px-6 shrink-0 inline-flex justify-center items-center gap-x-2 text-sm font-bold rounded-lg bg-[#2D4B9B] text-white hover:bg-[#1E3770] focus:outline-none focus:ring-2 focus:ring-[#2D4B9B] focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none transition-all shadow-[0_2px_10px_rgba(0,39,75,0.2)]">
+                                        Buscar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Input + Botão Inline Estilizado --&gt;
+&lt;div class="relative flex rounded-xl shadow-sm border bg-white focus-within:ring-2 focus-within:border-[#2D4B9B] overflow-hidden p-1"&gt;
+    &lt;input type="text" class="py-3 px-4 w-full border-transparent focus:ring-0 bg-transparent" placeholder="CPF/CNPJ..."&gt;
+    &lt;button class="py-2.5 px-6 shrink-0 inline-flex items-center text-sm font-bold rounded-lg bg-[#2D4B9B] text-white hover:bg-[#1E3770] shadow-md"&gt;
+        Buscar
+    &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Underline Input (Preline Style) -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-md space-y-2">
+                                <label for="input-underline" class="block text-sm font-bold text-slate-700 ml-1">Assunto
+                                    (Underline)</label>
+                                <input type="text" id="input-underline"
+                                    class="py-3 px-0 block w-full bg-transparent border-t-transparent border-b-2 border-x-transparent border-b-slate-200 text-sm focus:border-t-transparent focus:border-x-transparent focus:border-b-[#00B140] focus:ring-0 disabled:opacity-50 disabled:pointer-events-none transition-colors"
+                                    placeholder="Digite o assunto principal...">
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Input com borda apenas inferior (Underline) --&gt;
+&lt;div class="max-w-md space-y-2"&gt;
+    &lt;label class="block text-sm font-bold text-slate-700 ml-1"&gt;Assunto (Underline)&lt;/label&gt;
+    &lt;input type="text" class="py-3 px-0 block w-full bg-transparent border-t-transparent border-b-2 border-x-transparent border-b-slate-200 text-sm focus:border-t-transparent focus:border-x-transparent focus:border-b-[#00B140] focus:ring-0 transition-colors" placeholder="Digite..."&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Gray Input Background -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-md space-y-2">
+                                <label for="input-gray" class="block text-sm font-bold text-slate-700 ml-1">Anotações
+                                    Internas</label>
+                                <input type="text" id="input-gray"
+                                    class="py-3 px-4 block w-full bg-slate-100 border-transparent rounded-lg text-sm focus:border-[#00B140] focus:bg-white focus:ring-[#00B140] disabled:opacity-50 disabled:pointer-events-none transition-all"
+                                    placeholder="Campo com fundo cinza...">
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Campo de fundo cinza que clareia no foco --&gt;
+&lt;div class="max-w-md space-y-2"&gt;
+    &lt;label class="block text-sm font-bold text-slate-700 ml-1"&gt;Anotações Internas&lt;/label&gt;
+    &lt;input type="text" class="py-3 px-4 block w-full bg-slate-100 border-transparent rounded-lg text-sm focus:border-[#00B140] focus:bg-white focus:ring-[#00B140] transition-all" placeholder="Fundo cinza..."&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Input with Trailing Icon -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-md space-y-2">
+                                <label for="input-password" class="block text-sm font-bold text-slate-700 ml-1">Senha
+                                    Web</label>
+                                <div class="relative">
+                                    <input type="password" id="input-password"
+                                        class="py-3 px-4 block w-full border-slate-300 rounded-lg text-sm focus:border-[#2D4B9B] focus:ring-[#2D4B9B] disabled:opacity-50 disabled:pointer-events-none shadow-sm pr-10"
+                                        value="senhamuitosecreta123">
+                                    <button type="button"
+                                        class="absolute inset-y-0 end-0 flex items-center z-20 px-3 cursor-pointer text-slate-400 hover:text-slate-600 focus:outline-none focus:text-[#2D4B9B]">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Input com ícone clicável no final (Ex: Revelar Senha) --&gt;
+&lt;div class="max-w-md space-y-2"&gt;
+    &lt;label class="block text-sm font-bold text-slate-700 ml-1"&gt;Senha Web&lt;/label&gt;
+    &lt;div class="relative"&gt;
+        &lt;input type="password" class="py-3 px-4 block w-full border-slate-300 rounded-lg shadow-sm focus:border-[#2D4B9B] focus:ring-[#2D4B9B] pr-10" value="senhasecreta"&gt;
+        &lt;button type="button" class="absolute inset-y-0 end-0 flex items-center px-3 text-slate-400 hover:text-slate-600 focus:text-[#2D4B9B]"&gt;
+            &lt;i data-lucide="eye" class="w-4 h-4"&gt;&lt;/i&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

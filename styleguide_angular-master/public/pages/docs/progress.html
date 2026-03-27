@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Progresso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Progresso (Progress Bars)</h1>
+                <p class="doc-subtitle">Oferecem feedback visual do progresso de uma operação em andamento, como uploads
+                    ou fluxos de preenchimento.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Barra Linear Simples</h2>
+                <div class="doc-variant-table">
+                    <!-- Principal -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full flex-col items-start max-w-[500px]">
+                            <!-- Header Text -->
+                            <div class="flex justify-between items-center w-full mb-2">
+                                <span class="text-sm font-medium text-slate-700">Completando Perfil</span>
+                                <span class="text-sm font-bold text-[#00B140]">45%</span>
+                            </div>
+                            <!-- Bar -->
+                            <div class="w-full bg-slate-200 rounded-full h-2.5 dark:bg-slate-700" role="progressbar"
+                                aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+                                <div class="bg-[#00B140] h-2.5 rounded-full transition-all duration-500 ease-out"
+                                    style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="flex justify-between items-center w-full mb-2"&gt;
+    &lt;span class="text-sm font-medium text-slate-700"&gt;Completando Perfil&lt;/span&gt;
+    &lt;span class="text-sm font-bold text-[#00B140]"&gt;45%&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="w-full bg-slate-200 rounded-full h-2.5"&gt;
+    &lt;div class="bg-[#00B140] h-2.5 rounded-full transition-all duration-500" style="width: 45%"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Warning/Secondary Indicator -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full flex-col items-start max-w-[500px]">
+                            <!-- Header Text -->
+                            <div class="flex justify-between items-center w-full mb-2">
+                                <span class="text-sm font-medium text-slate-700">Análise de Dados Visuais</span>
+                                <span class="text-sm font-bold text-[#FDE100]">80%</span>
+                            </div>
+                            <!-- Bar -->
+                            <div class="w-full bg-slate-200 rounded-full h-1.5 dark:bg-slate-700" role="progressbar"
+                                aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="bg-[#FDE100] h-1.5 rounded-full transition-all duration-500 ease-out"
+                                    style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Versão Fina (h-1.5) e Dourado Institucional --&gt;
+&lt;div class="w-full bg-slate-200 rounded-full h-1.5"&gt;
+    &lt;div class="bg-[#FDE100] h-1.5 rounded-full" style="width: 80%"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

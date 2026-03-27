@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP Styleguide - Perfil do Usuário</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Perfil do Usuário (Side Panel)</h1>
+                <p class="doc-subtitle">Painel lateral para exibição e edição de informações do servidor.</p>
+            </header>
+
+            <section id="section-hero" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Topo do Perfil (Hero)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-user-hero w-full max-w-md">
+                                <div class="flex items-center gap-6">
+                                    <div class="sgp-user-avatar">AD</div>
+                                    <div>
+                                        <p class="text-white/60 text-[10px] uppercase tracking-widest font-bold mb-1">
+                                            Perfil do Servidor</p>
+                                        <h2 class="text-2xl font-black leading-tight">Administrador</h2>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                            <span class="text-white/70 text-xs font-medium">Ativo</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="sgp-user-hero"&gt;
+    &lt;div class="flex items-center gap-6"&gt;
+        &lt;div class="sgp-user-avatar"&gt;initials&lt;/div&gt;
+        &lt;div&gt; ... &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-info" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Cards de Informação</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-user-info-card w-full max-w-sm">
+                                <div class="sgp-user-info-icon">
+                                    <i data-lucide="user" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-0.5">
+                                        Nome Completo</p>
+                                    <p class="text-slate-800 font-semibold text-sm">Administrador do Sistema</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="sgp-user-info-card"&gt;
+    &lt;div class="sgp-user-info-icon"&gt; ... &lt;/div&gt;
+    &lt;div&gt; ... &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

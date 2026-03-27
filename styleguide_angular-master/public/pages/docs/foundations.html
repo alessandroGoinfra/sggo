@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Design Tokens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f4fbf7",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                        "gold": "#FDE100",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="doc-layout">
+
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Design Tokens</h1>
+                <p class="doc-subtitle">A linguagem visual fundamental do sistema, baseada em variáveis CSS semânticas.
+                </p>
+            </header>
+
+            <section id="colors" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Paleta de Cores</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-24 w-full" style="background-color: var(--brand-main)"></div>
+                        <div class="p-4">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase">Primary / Main</p>
+                            <p class="font-mono text-xs">var(--brand-main)</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-24 w-full" style="background-color: var(--brand-secondary)"></div>
+                        <div class="p-4">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase">Secondary / Azul</p>
+                            <p class="font-mono text-xs">var(--brand-secondary)</p>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-24 w-full" style="background-color: var(--text-primary)"></div>
+                        <div class="p-4">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase">Text Primary</p>
+                            <p class="font-mono text-xs">var(--text-primary)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h3 class="text-sm font-bold text-slate-900 mb-4 uppercase tracking-wider">Implementação CSS</h3>
+                    <div class="doc-code-container">
+                        <button class="doc-copy-btn">Copy</button>
+                        <pre class="doc-code"><code>:root {
+    --brand-primary: #00B140;
+    --brand-secondary: #2D4B9B;
+    --brand-gold: #FDE100;
+    --brand-main: var(--brand-primary);
+    
+    --text-primary: #1A202C;
+    --text-secondary: #4A5568;
+    
+    --neutral-100: #F7FAFC;
+    --neutral-200: #EDF2F7;
+    --neutral-300: #E2E8F0;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="spacing" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Escala de Espaçamento</h2>
+                <div class="bg-white border border-slate-200 rounded-xl p-8 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th class="p-4">Token</th>
+                                <th class="p-4">Valor</th>
+                                <th class="p-4">Visual</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-4 font-mono text-xs text-brand-main">--spacing-xxs</td>
+                                <td class="p-4">4px</td>
+                                <td class="p-4">
+                                    <div class="bg-brand-secondary h-4" style="width: 4px"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-mono text-xs text-brand-main">--spacing-xs</td>
+                                <td class="p-4">8px</td>
+                                <td class="p-4">
+                                    <div class="bg-brand-secondary h-4" style="width: 8px"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-mono text-xs text-brand-main">--spacing-sm</td>
+                                <td class="p-4">16px</td>
+                                <td class="p-4">
+                                    <div class="bg-brand-secondary h-4" style="width: 16px"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-mono text-xs text-brand-main">--spacing-md</td>
+                                <td class="p-4">24px</td>
+                                <td class="p-4">
+                                    <div class="bg-brand-secondary h-4" style="width: 24px"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../pages/docs/doc-layout.js"></script>
+</body>
+
+</html>

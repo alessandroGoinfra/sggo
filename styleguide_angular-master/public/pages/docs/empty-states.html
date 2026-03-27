@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Empty States</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Estados Vazios (Empty States)</h1>
+                <p class="doc-subtitle">Usados para indicar listas vazias, resultados de busca não encontrados ou
+                    espaços esperando conteúdo (Padrão Preline/Penguin UI).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Padrão com Ícone e CTA</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div
+                            class="doc-variant-preview w-full flex justify-center p-8 bg-slate-50 border border-dashed border-slate-300 rounded-xl">
+
+                            <!-- Empty State -->
+                            <div class="text-center max-w-sm mx-auto">
+                                <div
+                                    class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-1">Nenhum resultado encontrado</h3>
+                                <p class="text-sm text-slate-500 mb-6">Não conseguimos localizar nenhum processo com os
+                                    filtros atuais aplicados. Tente limpar a busca ou mudar os critérios.</p>
+                                <button class="sgp-btn sgp-btn--outline mx-auto">Limpar Filtros</button>
+                            </div>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Empty State --&gt;
+&lt;div class="text-center max-w-sm mx-auto py-12"&gt;
+    &lt;div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4"&gt;
+        &lt;i data-lucide="search-x" class="w-8 h-8"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;h3 class="text-lg font-bold text-slate-800 mb-1"&gt;Nenhum resultado encontrado&lt;/h3&gt;
+    &lt;p class="text-sm text-slate-500 mb-6"&gt;Não conseguimos localizar nenhum item...&lt;/p&gt;
+    &lt;button class="sgp-btn sgp-btn--outline mx-auto"&gt;Ação Primária&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

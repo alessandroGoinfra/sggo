@@ -1,0 +1,425 @@
+/* Shared Component Styles - GOINFRA Styleguide */
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.sgp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 24px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.sgp-btn:active {
+    transform: scale(0.98);
+}
+
+.sgp-btn--primary {
+    background-color: var(--brand-primary);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(158, 24, 48, 0.2);
+}
+
+.sgp-btn--primary:hover {
+    background-color: #0C7530;
+    box-shadow: 0 6px 8px -1px rgba(158, 24, 48, 0.3);
+}
+
+.sgp-btn--highlight {
+    background-color: var(--brand-secondary);
+    color: white;
+}
+
+.sgp-btn--neutral {
+    background-color: var(--neutral-300);
+    color: var(--text-secondary);
+}
+
+.sgp-btn--neutral:hover {
+    background-color: #CBD5E1;
+}
+
+.sgp-btn--outline {
+    background-color: transparent;
+    border: 1px solid var(--neutral-300);
+    color: var(--text-secondary);
+}
+
+.sgp-btn--outline:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+.sgp-btn--ghost {
+    background-color: transparent;
+    padding: 0 12px;
+    color: var(--brand-primary);
+}
+
+.sgp-btn--ghost:hover {
+    background-color: rgba(158, 24, 48, 0.05);
+}
+
+.sgp-btn--success {
+    background-color: var(--feedback-success);
+    color: white;
+}
+
+.sgp-btn--danger {
+    background-color: var(--feedback-error);
+    color: white;
+}
+
+.sgp-btn--sm {
+    height: 32px;
+    padding: 0 16px;
+    font-size: 12px;
+}
+
+.sgp-btn--lg {
+    height: 56px;
+    padding: 0 32px;
+    font-size: 16px;
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+.sgp-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.sgp-modal {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: modalScaleIn 0.3s ease-out;
+}
+
+@keyframes modalScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.sgp-modal__header {
+    padding: 16px 24px;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid var(--neutral-300);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sgp-modal__title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.sgp-modal__body {
+    padding: 32px 24px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.sgp-modal__footer {
+    padding: 16px 24px;
+    background-color: #F8FAFC;
+    border-top: 1px solid var(--neutral-300);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.sgp-modal__close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.sgp-modal__close-btn:hover {
+    background: #E2E8F0;
+}
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
+.sgp-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.sgp-badge--primary {
+    background-color: var(--brand-primary);
+    color: white;
+}
+
+.sgp-badge--highlight {
+    background-color: var(--brand-secondary);
+    color: white;
+}
+
+.sgp-badge--success {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.sgp-badge--warning {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.sgp-badge--danger {
+    background-color: #FFE4E6;
+    color: #9F1239;
+}
+
+.sgp-badge--neutral {
+    background-color: var(--neutral-300);
+    color: var(--text-secondary);
+}
+
+.sgp-badge--outline {
+    background-color: transparent;
+    border: 1px solid var(--neutral-300);
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Inputs
+   ========================================================================== */
+.sgp-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--neutral-300);
+    background-color: #ffffff;
+    font-size: 15px;
+    color: var(--text-primary);
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.sgp-input::placeholder {
+    color: #94a3b8;
+}
+
+.sgp-input:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(158, 24, 48, 0.1), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.sgp-input-group {
+    display: flex;
+    align-items: stretch;
+    height: 48px;
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--neutral-300);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.sgp-input-group:focus-within {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(158, 24, 48, 0.1), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.sgp-input-group__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 16px;
+    padding-right: 12px;
+    color: #94a3b8;
+    transition: color 0.25s;
+}
+
+.sgp-input-group:focus-within .sgp-input-group__icon {
+    color: var(--brand-primary);
+}
+
+.sgp-input-group__field {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0 16px 0 0;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.sgp-input-group__field::placeholder {
+    color: #94a3b8;
+}
+
+.sgp-input-group--error {
+    border-color: var(--feedback-error);
+    background: #FEF2F2;
+}
+
+.sgp-input-group--error:focus-within {
+    border-color: var(--feedback-error);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.sgp-input-group--error .sgp-input-group__icon {
+    color: var(--feedback-error);
+}
+
+/* ==========================================================================
+   Layout / Columns
+   ========================================================================== */
+.sgp-grid {
+    display: grid;
+    gap: 24px;
+    width: 100%;
+    margin: 24px 0;
+}
+
+.sgp-grid--2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+    .sgp-grid--2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.sgp-grid--3 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+    .sgp-grid--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   User Profile Panel
+   ========================================================================== */
+.sgp-user-hero {
+    background: linear-gradient(135deg, var(--brand-primary-dark), var(--brand-primary), var(--brand-primary-light));
+    padding: 40px;
+    color: white;
+    border-radius: var(--radius-xl);
+}
+
+.sgp-user-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--brand-secondary), #fbbf24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 600;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.sgp-user-info-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 16px;
+    align-items: start;
+}
+
+.sgp-user-info-icon {
+    padding: 10px;
+    background-color: rgba(158, 24, 48, 0.05);
+    color: var(--brand-primary);
+    border-radius: 12px;
+}
+
+/* ==========================================================================
+   Custom Switch
+   ========================================================================== */
+.sgp-switch {
+    position: relative;
+    display: inline-flex;
+    height: 24px;
+    width: 44px;
+    align-items: center;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: none;
+    outline: none;
+}
+
+.sgp-switch--checked {
+    background-color: var(--brand-primary);
+}
+
+.sgp-switch--unchecked {
+    background-color: var(--neutral-300);
+}
+
+.sgp-switch__thumb {
+    position: absolute;
+    left: 2px;
+    height: 20px;
+    width: 20px;
+    border-radius: 9999px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s spring(500, 30);
+}
+
+.sgp-switch--checked .sgp-switch__thumb {
+    transform: translateX(18px);
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Paginação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pagination-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--neutral-300);
+            border-radius: var(--radius-sm);
+            background: white;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            background-color: rgba(158, 24, 48, 0.05);
+        }
+
+        .pagination-btn--active {
+            background-color: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: white;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Paginação</h1>
+                <p class="doc-subtitle">Controles para navegação em grandes volumes de dados.</p>
+            </header>
+
+            <section class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Estados</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-header">
+                        <span>Visual</span>
+                        <span>Código HTML</span>
+                    </div>
+
+                    <!-- Active State -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="pagination-btn pagination-btn--active">1</button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;button class="pagination-btn pagination-btn--active"&gt;1&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Normal State -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <button class="pagination-btn">2</button>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;button class="pagination-btn"&gt;2&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="flex gap-2">
+                                <button class="pagination-btn" disabled><i data-lucide="chevron-left"
+                                        class="w-4 h-4"></i></button>
+                                <button class="pagination-btn"><i data-lucide="chevron-right"
+                                        class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="pagination-btn" disabled&gt;&lt;i data-lucide="chevron-left"&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;button class="pagination-btn"&gt;&lt;i data-lucide="chevron-right"&gt;&lt;/i&gt;&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+</body>
+
+</html>

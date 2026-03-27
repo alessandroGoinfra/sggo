@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Footer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 dark:bg-background-dark">
+    <div class="doc-layout">
+        <main class="doc-main p-8">
+            <header class="doc-header mb-12">
+                <h1 class="text-4xl font-black text-brand-primary mb-4">Footer (Rodapé)</h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400">Layout padronizado em colunas para informações de localização, contato e identidade visual GOINFRA.</p>
+            </header>
+
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-bold mb-6">Visualização padronizada (referência GOINFRA)</h2>
+                
+                <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-white/5 shadow-lg bg-white dark:bg-[#0a0f0c]">
+                    <!-- MASTER FOOTER -->
+                    <footer class="w-full grid grid-cols-1 md:grid-cols-3 gap-6 text-slate-400 px-8 py-6">
+                        <div>
+                            <h4 class="font-bold text-brand-primary uppercase text-[10px] tracking-widest mb-2">Localização</h4>
+                            <p class="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Av. Governador José Ludovico de Almeida, 20 (BR-153, km 493,5)</p>
+                            <p class="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Conjunto Caiçara, Goiânia/GO — CEP 74.775-013</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-primary uppercase text-[10px] tracking-widest mb-2">Contato</h4>
+                            <p class="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Tel: (62) 3265-4000</p>
+                            <p class="text-[11px] leading-tight text-slate-500 dark:text-slate-400">goinfra.go.gov.br · Agência Goiana de Infraestrutura e Transportes</p>
+                        </div>
+                        <div class="flex justify-end items-center opacity-30 hover:opacity-100 transition-opacity">
+                            <i data-lucide="landmark" class="w-6 h-6"></i>
+                        </div>
+                    </footer>
+                </div>
+
+                <div class="doc-code-container relative mt-8">
+                    <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="doc-code"><code>&lt;!-- Footer 3-Columns GOINFRA --&gt;
+&lt;footer class="grid grid-cols-3 bg-white border-t p-6"&gt;
+   &lt;!-- Localização, Contato e Logo --&gt;
+&lt;/header&gt;</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+    <script src="./doc-layout.js"></script>
+</body>
+</html>

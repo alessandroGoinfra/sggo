@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Charts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+        }
+
+        /* Tema Customizado GOINFRA para o ApexCharts Tooltip */
+        .apexcharts-tooltip {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+            border-radius: 0.5rem !important;
+        }
+
+        .apexcharts-tooltip-title {
+            background: #f8fafc !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 600 !important;
+            padding: 8px 12px !important;
+            color: #1e293b !important;
+        }
+
+        .apexcharts-tooltip-text {
+            font-family: 'Inter', sans-serif !important;
+            color: #475569 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Gráficos (Charts)</h1>
+                <p class="doc-subtitle">Integração visual elegante utilizando <strong>ApexCharts</strong>, configurada
+                    com a paleta de cores institucional da GOINFRA (Adaptado do Preline UI).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Gráfico de Linha (Area)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50 overflow-hidden">
+                            <!-- Chart Container -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm w-full max-w-3xl">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-bold text-slate-800">Arrecadação Mensal</h3>
+                                    <span
+                                        class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-md text-xs font-medium bg-emerald-50 text-emerald-600">
+                                        <i data-lucide="trending-up" class="w-4 h-4"></i> +12%
+                                    </span>
+                                </div>
+                                <div id="hs-area-chart"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Instale a biblioteca: &lt;script src="https://cdn.jsdelivr.net/npm/apexcharts"&gt;&lt;/script&gt; --&gt;
+&lt;div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm"&gt;
+    &lt;div id="my-chart"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const options = {
+    chart: { type: 'area', height: 300, toolbar: { show: false }, fontFamily: 'Inter, sans-serif' },
+    series: [{ name: 'Receita', data: [34, 44, 54, 21, 12, 43, 33] }],
+    stroke: { curve: 'smooth', width: 2 },
+    colors: ['#00B140'], // Cor Principal GOINFRA
+    fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0, stops: [0, 90, 100] } },
+    dataLabels: { enabled: false },
+    grid: { strokeDashArray: 4, borderColor: '#e2e8f0' }
+  };
+  new ApexCharts(document.querySelector("#my-chart"), options).render();
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-6 mt-12">Gráfico de Barras (Bar)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50 overflow-hidden">
+                            <!-- Chart Container -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm w-full max-w-3xl">
+                                <h3 class="text-lg font-bold text-slate-800 mb-4">Processos Autuados por Região</h3>
+                                <div id="hs-bar-chart"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Container --&gt;
+&lt;div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm"&gt;
+    &lt;div id="my-bar-chart"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const options = {
+    chart: { type: 'bar', height: 300, toolbar: { show: false }, fontFamily: 'Inter, sans-serif' },
+    series: [{ name: 'Processos', data: [400, 430, 448, 470, 540] }],
+    colors: ['#00B140'],
+    plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+    dataLabels: { enabled: false },
+    xaxis: { categories: ['Região 1', 'Região 2', 'Região 3', 'Região 4', 'Região 5'] },
+    grid: { strokeDashArray: 4, borderColor: '#e2e8f0' }
+  };
+  new ApexCharts(document.querySelector("#my-bar-chart"), options).render();
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-6 mt-12">Gráfico de Rosca (Donut)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50 overflow-hidden">
+                            <!-- Chart Container -->
+                            <div
+                                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm w-full max-w-sm flex flex-col items-center">
+                                <h3 class="text-lg font-bold text-slate-800 mb-6 text-center w-full">Distribuição de
+                                    Status</h3>
+                                <div id="hs-donut-chart"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Container --&gt;
+&lt;div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm"&gt;
+    &lt;div id="my-donut-chart"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const options = {
+    chart: { type: 'donut', height: 250, fontFamily: 'Inter, sans-serif' },
+    series: [44, 55, 13, 33],
+    labels: ['Regularizados', 'Em Análise', 'Pendentes', 'Cancelados'],
+    colors: ['#2D4B9B', '#00B140', '#F59E0B', '#94A3B8'],
+    plotOptions: { pie: { donut: { size: '65%' } } },
+    dataLabels: { enabled: false },
+    legend: { position: 'bottom' }
+  };
+  new ApexCharts(document.querySelector("#my-donut-chart"), options).render();
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-6 mt-12">Gráfico de Linha Dupla (Multi-line)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50 overflow-hidden">
+                            <!-- Chart Container -->
+                            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm w-full max-w-3xl">
+                                <h3 class="text-lg font-bold text-slate-800 mb-4">Evolução Mensal (Ano Atual x Anterior)
+                                </h3>
+                                <div id="hs-line-chart"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Multi-line smooth --&gt;
+&lt;script&gt;
+  const options = {
+    chart: { type: 'line', height: 300, toolbar: { show: false }, fontFamily: 'Inter, sans-serif' },
+    series: [
+        { name: '2026', data: [31, 40, 28, 51, 42, 109, 100] },
+        { name: '2025', data: [11, 32, 45, 32, 34, 52, 41] }
+    ],
+    colors: ['#00B140', '#2D4B9B'],
+    stroke: { curve: 'smooth', width: 3 },
+    xaxis: { categories: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'] },
+    legend: { position: 'top', horizontalAlign: 'right' }
+  };
+  new ApexCharts(document.querySelector("#my-line-chart"), options).render();
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <h2 class="text-2xl font-bold mb-6 mt-12">Gráfico de Progresso Radial (Radial Bar)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50 overflow-hidden">
+                            <!-- Chart Container -->
+                            <div
+                                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm w-full max-w-sm flex flex-col items-center">
+                                <h3 class="text-lg font-bold text-slate-800 mb-2 text-center w-full">Meta de Arrecadação
+                                </h3>
+                                <p class="text-xs text-slate-500 mb-4 text-center">Acumulado no semestre</p>
+                                <div id="hs-radial-chart"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Radial Chart (GOINFRA Gradient) --&gt;
+&lt;script&gt;
+  const options = {
+    chart: { type: 'radialBar', height: 280, fontFamily: 'Inter, sans-serif' },
+    series: [76],
+    colors: ['#2D4B9B'],
+    plotOptions: {
+      radialBar: {
+        startAngle: -135, endAngle: 135,
+        hollow: { size: '65%' },
+        dataLabels: {
+          name: { offsetY: 20, show: true, color: '#64748b', fontSize: '12px' },
+          value: { offsetY: -10, color: '#1e293b', fontSize: '32px', fontWeight: 800, show: true }
+        }
+      }
+    },
+    fill: { type: 'gradient', gradient: { gradientToColors: ['#00B140'], stops: [0, 100] } },
+    stroke: { lineCap: 'round' },
+    labels: ['Concluído']
+  };
+  new ApexCharts(document.querySelector("#my-radial"), options).render();
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold mb-6 mt-12">Gráfico de Radar (Radar)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50 overflow-hidden">
+                            <!-- Chart Container -->
+                            <div
+                                class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm w-full max-w-md flex flex-col items-center">
+                                <h3 class="text-lg font-bold text-slate-800 mb-4 text-center w-full">Desempenho por
+                                    Setor</h3>
+                                <div id="hs-radar-chart"></div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Radar Chart --&gt;
+&lt;script&gt;
+  const options = {
+    chart: { type: 'radar', height: 320, toolbar: { show: false }, fontFamily: 'Inter, sans-serif' },
+    series: [
+        { name: 'Sistemas', data: [80, 50, 30, 40, 100, 20] },
+        { name: 'Atendimento', data: [20, 30, 40, 80, 20, 80] }
+    ],
+    labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+    colors: ['#00B140', '#2D4B9B'],
+    fill: { opacity: 0.2 },
+    markers: { size: 4 },
+    legend: { position: 'bottom' }
+  };
+  new ApexCharts(document.querySelector("#my-radar"), options).render();
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Inicializa Gráfico de Linha (Area)
+        document.addEventListener('DOMContentLoaded', function () {
+            var areaOptions = {
+                chart: {
+                    height: 300,
+                    type: 'area',
+                    toolbar: { show: false },
+                    fontFamily: 'Inter, sans-serif',
+                    zoom: { enabled: false }
+                },
+                series: [{
+                    name: 'Arrecadação (Milhões)',
+                    data: [120, 132, 101, 134, 90, 230, 210, 150, 250, 310, 290, 350]
+                }],
+                colors: ['#2D4B9B'], // Azul Institucional
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.4,
+                        opacityTo: 0.05,
+                        stops: [0, 90, 100]
+                    }
+                },
+                dataLabels: { enabled: false },
+                stroke: { curve: 'smooth', width: 3 },
+                xaxis: {
+                    categories: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                    axisBorder: { show: false },
+                    axisTicks: { show: false },
+                    labels: { style: { colors: '#94a3b8', fontSize: '12px' } }
+                },
+                yaxis: {
+                    labels: {
+                        style: { colors: '#94a3b8', fontSize: '12px' },
+                        formatter: (value) => { return 'R$ ' + value + 'M' }
+                    }
+                },
+                grid: { strokeDashArray: 4, borderColor: '#e2e8f0', padding: { top: 0, right: 0, bottom: 0, left: 10 } },
+                tooltip: { theme: 'light' }
+            };
+
+            var areaChart = new ApexCharts(document.querySelector("#hs-area-chart"), areaOptions);
+            areaChart.render();
+
+
+            // Inicializa Gráfico de Barras (Bar)
+            var barOptions = {
+                chart: {
+                    type: 'bar',
+                    height: 300,
+                    toolbar: { show: false },
+                    fontFamily: 'Inter, sans-serif'
+                },
+                series: [{
+                    name: 'Processos',
+                    data: [400, 430, 448, 470, 540]
+                }],
+                colors: ['#00B140'], // Verde institucional
+                plotOptions: {
+                    bar: {
+                        horizontal: true,
+                        borderRadius: 4,
+                        columnWidth: '50%',
+                    }
+                },
+                dataLabels: { enabled: false },
+                xaxis: {
+                    categories: ['Norte', 'Centro', 'Sul', 'Leste', 'Oeste'],
+                    labels: { style: { colors: '#94a3b8', fontSize: '12px' } }
+                },
+                yaxis: {
+                    labels: { style: { colors: '#475569', fontSize: '13px', fontWeight: 500 } }
+                },
+                grid: { strokeDashArray: 4, borderColor: '#e2e8f0', xaxis: { lines: { show: true } }, yaxis: { lines: { show: false } } },
+                tooltip: { theme: 'light' }
+            };
+
+            var barChart = new ApexCharts(document.querySelector("#hs-bar-chart"), barOptions);
+            barChart.render();
+
+
+            // Inicializa Gráfico de Rosca (Donut)
+            var donutOptions = {
+                chart: {
+                    type: 'donut',
+                    height: 250,
+                    fontFamily: 'Inter, sans-serif'
+                },
+                series: [44, 55, 13, 33],
+                labels: ['Regularizados', 'Em Análise', 'Pendentes', 'Cancelados'],
+                colors: ['#2D4B9B', '#00B140', '#F59E0B', '#94A3B8'], // Institucional GOINFRA
+                plotOptions: {
+                    pie: {
+                        donut: {
+                            size: '65%',
+                        }
+                    }
+                },
+                stroke: { width: 4, colors: ['#ffffff'] },
+                dataLabels: { enabled: false },
+                legend: { position: 'bottom', horizontalAlign: 'center', fontSize: '13px', markers: { radius: 12 }, itemMargin: { horizontal: 5, vertical: 5 } },
+                tooltip: { theme: 'light' }
+            };
+
+            var donutChart = new ApexCharts(document.querySelector("#hs-donut-chart"), donutOptions);
+            donutChart.render();
+
+
+            // Inicializa Gráfico de Linha (Multi-line)
+            var lineOptions = {
+                chart: {
+                    type: 'line',
+                    height: 300,
+                    toolbar: { show: false },
+                    fontFamily: 'Inter, sans-serif'
+                },
+                series: [
+                    { name: '2026', data: [31, 40, 28, 51, 42, 109, 100] },
+                    { name: '2025', data: [11, 32, 45, 32, 34, 52, 41] }
+                ],
+                colors: ['#00B140', '#2D4B9B'], // Institucional GOINFRA
+                stroke: { curve: 'smooth', width: 3 },
+                xaxis: {
+                    categories: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'],
+                    labels: { style: { colors: '#94a3b8', fontSize: '12px' } }
+                },
+                yaxis: {
+                    labels: { style: { colors: '#475569', fontSize: '12px' } }
+                },
+                legend: { position: 'top', horizontalAlign: 'right', fontSize: '13px' },
+                grid: { strokeDashArray: 4, borderColor: '#e2e8f0', xaxis: { lines: { show: true } } },
+                markers: { size: 4, hover: { size: 6 } },
+                tooltip: { theme: 'light' }
+            };
+
+            var lineChart = new ApexCharts(document.querySelector("#hs-line-chart"), lineOptions);
+            lineChart.render();
+
+            // Inicializa Gráfico Radial (Radial Bar)
+            var radialOptions = {
+                chart: {
+                    type: 'radialBar',
+                    height: 280,
+                    fontFamily: 'Inter, sans-serif'
+                },
+                series: [76],
+                colors: ['#2D4B9B'], // Azul GOINFRA
+                plotOptions: {
+                    radialBar: {
+                        startAngle: -135,
+                        endAngle: 135,
+                        hollow: {
+                            margin: 15,
+                            size: '65%',
+                            background: 'transparent',
+                            image: undefined,
+                        },
+                        track: {
+                            background: '#e2e8f0',
+                            strokeWidth: '100%',
+                            margin: 0,
+                            dropShadow: { enabled: true, top: 0, left: 0, blur: 3, opacity: 0.1 }
+                        },
+                        dataLabels: {
+                            show: true,
+                            name: { offsetY: 20, show: true, color: '#64748b', fontSize: '12px' },
+                            value: { offsetY: -10, color: '#1e293b', fontSize: '32px', fontWeight: 800, show: true, formatter: function (val) { return val + "%"; } }
+                        }
+                    }
+                },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shade: 'dark',
+                        type: 'horizontal',
+                        shadeIntensity: 0.5,
+                        gradientToColors: ['#00B140'], // Degradê azul para verde GOINFRA
+                        inverseColors: true,
+                        opacityFrom: 1,
+                        opacityTo: 1,
+                        stops: [0, 100]
+                    }
+                },
+                stroke: { lineCap: 'round' },
+                labels: ['Concluído'],
+            };
+
+            var radialChart = new ApexCharts(document.querySelector("#hs-radial-chart"), radialOptions);
+            radialChart.render();
+
+            // Inicializa Gráfico Radar (Radar)
+            var radarOptions = {
+                chart: {
+                    type: 'radar',
+                    height: 320,
+                    toolbar: { show: false },
+                    fontFamily: 'Inter, sans-serif'
+                },
+                series: [{
+                    name: 'Sistemas',
+                    data: [80, 50, 30, 40, 100, 20],
+                }, {
+                    name: 'Atendimento',
+                    data: [20, 30, 40, 80, 20, 80],
+                }],
+                labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'],
+                colors: ['#00B140', '#2D4B9B'], // Verde e azul GOINFRA
+                stroke: { width: 2, colors: ['#00B140', '#2D4B9B'] },
+                fill: { opacity: 0.2 },
+                markers: { size: 4, colors: ['#fff'], strokeColors: ['#00B140', '#2D4B9B'], strokeWidth: 2 },
+                xaxis: {
+                    labels: { style: { colors: '#475569', fontSize: '11px', fontFamily: 'Inter, sans-serif' } }
+                },
+                yaxis: { show: false },
+                legend: { position: 'bottom', markers: { radius: 12 } },
+                tooltip: { theme: 'light' }
+            };
+
+            var radarChart = new ApexCharts(document.querySelector("#hs-radar-chart"), radarOptions);
+            radarChart.render();
+        });
+    </script>
+</body>
+
+</html>

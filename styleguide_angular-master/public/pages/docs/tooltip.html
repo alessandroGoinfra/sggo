@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Tooltips</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Tooltips (Dicas)</h1>
+                <p class="doc-subtitle">Pequenos balões informativos ativados via :hover que explicam funções e botões
+                    condensados (CSS puro via grupo utility do Tailwind).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">CSS Puro (Group Hover)</h2>
+                <div class="doc-variant-table">
+                    <!-- Tooltip em Ícone -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview py-12">
+
+                            <button
+                                class="relative group p-2 text-slate-500 hover:text-[#00B140] hover:bg-[#00B140]/10 rounded-lg transition-colors">
+                                <i data-lucide="info" class="w-5 h-5"></i>
+
+                                <!-- Tooltip Content (Top) -->
+                                <div
+                                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-3 py-1.5 bg-[#2D4B9B] text-white text-xs font-medium rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
+                                    Informações Adicionais
+                                    <!-- Arrow -->
+                                    <svg class="absolute text-[#2D4B9B] h-2 w-full left-0 top-full" x="0px" y="0px"
+                                        viewBox="0 0 255 255" xml:space="preserve">
+                                        <polygon class="fill-current" points="0,0 127.5,127.5 255,0" />
+                                    </svg>
+                                </div>
+                            </button>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="relative group p-2 text-slate-500 rounded-lg transition-colors"&gt;
+    &lt;i data-lucide="info" class="w-5 h-5"&gt;&lt;/i&gt;
+    
+    &lt;!-- Tooltip (Aparece com grupo-hover) --&gt;
+    &lt;div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-3 py-1.5 bg-[#2D4B9B] text-white text-xs font-medium rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"&gt;
+        Informações Adicionais
+        &lt;svg class="absolute text-[#2D4B9B] h-2 w-full left-0 top-full" viewBox="0 0 255 255"&gt;&lt;polygon class="fill-current" points="0,0 127.5,127.5 255,0"/&gt;&lt;/svg&gt;
+    &lt;/div&gt;
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Tooltip Bottom -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview py-12">
+
+                            <button class="relative group sgp-btn sgp-btn--outline">
+                                Desativar Cópia
+
+                                <!-- Tooltip Content (Bottom) -->
+                                <div
+                                    class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max px-3 py-1.5 bg-slate-800 text-white text-xs font-medium rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none">
+                                    Esta ação é irreversível
+                                    <!-- Arrow -->
+                                    <svg class="absolute text-slate-800 h-2 w-full left-0 bottom-full rotate-180"
+                                        x="0px" y="0px" viewBox="0 0 255 255" xml:space="preserve">
+                                        <polygon class="fill-current" points="0,0 127.5,127.5 255,0" />
+                                    </svg>
+                                </div>
+                            </button>
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;button class="relative group sgp-btn sgp-btn--outline"&gt;
+    Desativar Cópia
+    
+    &lt;!-- Tooltip (Bottom) --&gt;
+    &lt;div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max px-3 py-1.5 bg-slate-800 text-white text-xs font-medium rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"&gt;
+        Esta ação é irreversível
+    &lt;/div&gt;
+&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

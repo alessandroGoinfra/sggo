@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA - Template de Implementação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+/* 4. DESIGN TOKENS (Copiado do variables.css) */
+:root {
+--brand-primary: #00B140;
+--brand-secondary: #FDE100;
+--brand-main: var(--brand-primary);
+--text-primary: #1A202C;
+--text-secondary: #4A5568;
+--neutral-300: #E2E8F0;
+--spacing-xxs: 4px;
+--spacing-xs: 8px;
+--spacing-sm: 16px;
+--spacing-md: 24px;
+--spacing-lg: 32px;
+--bg-card: #ffffff;
+--border-color: var(--neutral-300);
+--bg-icon-container: #E8F8EF;
+--radius-md: 0.5rem;
+--radius-pill: 9999px;
+--shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+--switch-width: 44px;
+--switch-height: 24px;
+--switch-knob-size: 20px;
+--switch-bg-off: var(--neutral-300);
+--switch-bg-on: var(--brand-primary);
+--switch-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background-color: #f9f9f9;
+color: var(--text-primary);
+padding: var(--spacing-lg);
+}
+
+/* 5. COMPONENTES PADRONIZADOS (BEM) */
+.admin-card {
+display: flex;
+align-items: center;
+padding: var(--spacing-md);
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-md);
+gap: var(--spacing-sm);
+transition: box-shadow 0.2s;
+}
+
+.admin-card:hover {
+box-shadow: var(--shadow-subtle);
+}
+
+.admin-card__icon-container {
+width: 48px;
+height: 48px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: var(--bg-icon-container);
+border-radius: var(--radius-md);
+color: var(--brand-primary);
+flex-shrink: 0;
+}
+
+.admin-card__icon {
+width: 24px;
+height: 24px;
+}
+
+.admin-card__content {
+flex: 1;
+}
+
+.admin-card__header {
+display: flex;
+align-items: center;
+gap: var(--spacing-xs);
+margin-bottom: var(--spacing-xxs);
+}
+
+.admin-card__title {
+font-size: 16px;
+font-weight: 700;
+color: var(--text-primary);
+margin: 0;
+}
+
+.admin-card__badge {
+font-size: 10px;
+font-weight: 700;
+color: var(--text-secondary);
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+
+.admin-card__description {
+font-size: 14px;
+color: var(--text-secondary);
+line-height: 1.5;
+margin: 0;
+}
+
+.ui-switch {
+width: var(--switch-width);
+height: var(--switch-height);
+background-color: var(--switch-bg-off);
+border-radius: var(--radius-pill);
+border: none;
+position: relative;
+cursor: pointer;
+transition: background-color 0.2s;
+padding: 0;
+flex-shrink: 0;
+}
+
+.ui-switch[aria-checked="true"] {
+background-color: var(--switch-bg-on);
+}
+
+.ui-switch__knob {
+position: absolute;
+top: 2px;
+left: 2px;
+width: var(--switch-knob-size);
+height: var(--switch-knob-size);
+background: white;
+border-radius: 50%;
+box-shadow: var(--switch-shadow);
+transition: transform 0.2s;
+}
+
+.ui-switch[aria-checked="true"] .ui-switch__knob {
+transform: translateX(20px);
+}
+
+/* Estilo da Grade */
+.template-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+gap: var(--spacing-md);
+margin-top: var(--spacing-lg);
+}
+</style>
+</head>
+
+<body>
+
+    <header class="mb-10">
+        <h1 class="text-3xl font-bold" style="color: var(--brand-primary)">Gestão de Perfis - Template</h1>
+        <p class="text-gray-600">Exemplo de implementação usando grade responsiva e componentes BEM.</p>
+    </header>
+
+    <main class="template-grid">
+        <!-- Card 1 -->
+        <div class="admin-card">
+            <div class="admin-card__icon-container">
+                <i data-lucide="shield-check" class="admin-card__icon"></i>
+            </div>
+            <div class="admin-card__content">
+                <div class="admin-card__header">
+                    <h3 class="admin-card__title">Admin Regional</h3>
+                    <span class="admin-card__badge">GOINFRA · Sistemas</span>
+                </div>
+                <p class="admin-card__description">Acesso completo à gestão de usuários e normativas da região.</p>
+            </div>
+            <div class="admin-card__actions">
+                <button type="button" role="switch" aria-checked="true" class="ui-switch" onclick="handleToggle(this)">
+                    <span class="ui-switch__knob"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="admin-card">
+            <div class="admin-card__icon-container">
+                <i data-lucide="users" class="admin-card__icon"></i>
+            </div>
+            <div class="admin-card__content">
+                <div class="admin-card__header">
+                    <h3 class="admin-card__title">Gestor Local</h3>
+                    <span class="admin-card__badge">PSFN / Curitiba</span>
+                </div>
+                <p class="admin-card__description">Permissão para visualizar logs e editar dados básicos da unidade.</p>
+            </div>
+            <div class="admin-card__actions">
+                <button type="button" role="switch" aria-checked="false" class="ui-switch" onclick="handleToggle(this)">
+                    <span class="ui-switch__knob"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="admin-card">
+            <div class="admin-card__icon-container">
+                <i data-lucide="activity" class="admin-card__icon"></i>
+            </div>
+            <div class="admin-card__content">
+                <div class="admin-card__header">
+                    <h3 class="admin-card__title">Auditor de Sistema</h3>
+                    <span class="admin-card__badge">NACIONAL</span>
+                </div>
+                <p class="admin-card__description">Acesso restrito a leitura de logs de auditoria e conformidade.</p>
+            </div>
+            <div class="admin-card__actions">
+                <button type="button" role="switch" aria-checked="true" class="ui-switch" onclick="handleToggle(this)">
+                    <span class="ui-switch__knob"></span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Inicializar ícones
+        lucide.createIcons();
+
+        // Lógica do Switch
+        function handleToggle(button) {
+            const isChecked = button.getAttribute('aria-checked') === 'true';
+            button.setAttribute('aria-checked', !isChecked);
+            console.log(`Alterado para: ${!isChecked}`);
+        }
+    </script>
+</body>
+
+</html>

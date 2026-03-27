@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Datepicker Avançado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- CSS Dependencies for Advanced Datepicker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-calendar-pro/build/vanilla-calendar.min.css">
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+        }
+
+        /* Custom overrides for Preline Advanced Datepicker based on GOINFRA Brand */
+        .vc-container {
+            --vc-clr-primary: var(--primary-color);
+            --vc-clr-secondary: var(--secondary-color);
+            --vc-rounded-xl: 1rem;
+            border: none !important;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+        }
+
+        .vc-btn-primary {
+            background-color: var(--primary-color) !important;
+            border-radius: 0.5rem !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <div class="flex items-center gap-3 mb-2">
+                    <span
+                        class="px-3 py-1 bg-red-100 text-[#00B140] rounded-md text-xs font-bold uppercase tracking-wide">Preline
+                        UI</span>
+                </div>
+                <h1 class="doc-title">Advanced Datepicker</h1>
+                <p class="doc-subtitle">Componente avançado para seleção de datas, horários e intervalos. Baseado no
+                    Preline UI e Vanilla Calendar Pro, adaptado para a identidade visual GOINFRA.</p>
+            </header>
+
+            <section class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Uso Básico</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <!-- Basic Datepicker -->
+                            <div class="w-full max-w-sm">
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Data de Vencimento</label>
+                                <div class="relative">
+                                    <input type="text" class="sgp-input pr-10" id="datepicker-basic"
+                                        placeholder="Selecione uma data">
+                                    <div
+                                        class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Datepicker Básico --&gt;
+&lt;div class="relative"&gt;
+    &lt;input type="text" class="sgp-input pr-10" id="datepicker-basic" placeholder="Data..."&gt;
+    &lt;div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400"&gt;
+        &lt;i data-lucide="calendar"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Intervalo de Datas (Range)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-sm">
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Período do Recurso</label>
+                                <div class="relative">
+                                    <input type="text" class="sgp-input pr-10" id="datepicker-range"
+                                        placeholder="Inicial - Final">
+                                    <div
+                                        class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                                        <i data-lucide="calendar-range" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Seleção de Intervalo --&gt;
+&lt;input type="text" id="datepicker-range" class="sgp-input"&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Com Seleção de Tempo</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview flex justify-center py-10 bg-slate-50">
+                            <div class="w-full max-w-sm">
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Agendar Audiência</label>
+                                <div class="relative">
+                                    <input type="text" class="sgp-input pr-10" id="datepicker-time"
+                                        placeholder="Data e hora">
+                                    <div
+                                        class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+                                        <i data-lucide="clock" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Com Horário --&gt;
+&lt;input type="text" id="datepicker-time" class="sgp-input"&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JS Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-calendar-pro/build/vanilla-calendar.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/preline/dist/preline.js"></script>
+    <script src="doc-layout.js"></script>
+
+    <script>
+        lucide.createIcons();
+
+        // Initialize Datepickers
+        document.addEventListener('DOMContentLoaded', () => {
+            // Basic
+            new VanillaCalendar('#datepicker-basic', {
+                input: true,
+                actions: {
+                    clickDay(event, self) {
+                        self.HTMLInputElement.value = self.selectedDates[0];
+                        self.hide();
+                    },
+                },
+                settings: {
+                    lang: 'pt-BR',
+                    visibility: {
+                        theme: 'light',
+                    },
+                },
+            }).init();
+
+            // Range
+            new VanillaCalendar('#datepicker-range', {
+                type: 'multiple',
+                input: true,
+                settings: {
+                    lang: 'pt-BR',
+                    selection: {
+                        day: 'multiple-ranged',
+                    },
+                },
+                actions: {
+                    clickDay(event, self) {
+                        if (self.selectedDates.length === 2) {
+                            self.HTMLInputElement.value = `${self.selectedDates[0]} - ${self.selectedDates[1]}`;
+                            self.hide();
+                        }
+                    },
+                },
+            }).init();
+
+            // Time
+            new VanillaCalendar('#datepicker-time', {
+                input: true,
+                settings: {
+                    lang: 'pt-BR',
+                    selection: {
+                        time: 12,
+                    },
+                },
+                actions: {
+                    clickDay(event, self) {
+                        self.HTMLInputElement.value = `${self.selectedDates[0]} ${self.selectedTime}`;
+                    },
+                },
+            }).init();
+        });
+
+        function copyCode(btn) {
+            const code = btn.nextElementSibling.innerText;
+            navigator.clipboard.writeText(code);
+            const originalText = btn.innerText;
+            btn.innerText = 'Copied!';
+            btn.classList.add('bg-green-500', 'text-white');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('bg-green-500', 'text-white');
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

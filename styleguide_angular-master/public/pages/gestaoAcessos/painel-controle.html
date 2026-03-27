@@ -1,0 +1,248 @@
+<html class="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/doc-styles.css"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00B140",
+                        "gold": "#FDE100",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                    },
+                    fontFamily: {
+                        "display": ["Arial", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <script src='https://unpkg.com/lucide@latest'></script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+    <div
+        class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <header
+                class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 md:px-10 py-3">
+                <div class="flex items-center gap-8">
+                    <a href="painel-controle.html"
+                        class="flex items-center gap-4 text-primary hover:opacity-80 transition-opacity">
+                        <div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-primary dark:text-white text-lg font-bold leading-tight tracking-tight">SGP -
+                            GOINFRA — Gestão</h2>
+                    </a>
+                    <label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+                        <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                            <div
+                                class="text-slate-500 dark:text-slate-400 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg">
+                                <i data-lucide="search" class="w-5 h-5"></i>
+                            </div>
+                            <input
+                                class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-0 h-full placeholder:text-slate-500 px-4 rounded-r-lg text-sm font-normal"
+                                placeholder="Buscar no sistema..." value="" />
+                        </div>
+                    </label>
+                </div>
+                <div class="flex flex-1 justify-end gap-6 items-center">
+                    <nav class="hidden lg:flex items-center gap-8">
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="#">Usuários</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="perfis-listagem.html">Perfis</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="#">Sistemas</a>
+                        <a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors"
+                            href="logs-auditoria.html">Auditoria</a>
+                    </nav>
+                    <div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDj0qI8JfhB6_2ImD3h8kg2ARiP5kqbodNV_tLqegucSoFb6btc3LearA3RcO7WmLdelVAcv_62oTujbkjFcq3siiAIzoajELRCnsLWfv-NHAtGX5oAErgEnw0IsFBD7_IQBtVNPjNh_dcfJfL0tqDR3a8sVW5FYVrV-Oa8MkzdPi0loAkqWkdMzcf7LAnXs36uYPJ6off1UFqMg6GdV1wPDOOXdVTIhmguzz4eFt6C9PLRSogvIXIobwCyrEVW5f1hn5YwKBsi4Yuf");'>
+                    </div>
+                </div>
+            </header>
+            <main class="flex flex-1 flex-col lg:flex-row">
+                <aside
+                    class="w-full lg:w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-6 flex flex-col gap-8">
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-slate-400 text-xs font-bold uppercase tracking-widest">Gestão de Acessos</h3>
+                        <nav class="flex flex-col gap-1">
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary"
+                                href="painel-controle.html">
+                                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                                <span class="text-sm font-bold">Painel de Controle</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="perfis-listagem.html">
+                                <i data-lucide="shield" class="w-5 h-5"></i>
+                                <span class="text-sm font-medium">Gestão de Perfis</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="#">
+                                <i data-lucide='users' class='text-xl w-5 h-5 inline-block'></i>
+                                <span class="text-sm font-medium">Controle de Usuários</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="#">
+                                <i data-lucide="network" class="w-5 h-5"></i>
+                                <span class="text-sm font-medium">Unidades Administrativas</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="perfis-politicas.html">
+                                <i data-lucide='scale' class='text-xl w-5 h-5 inline-block'></i>
+                                <span class="text-sm font-medium">Perfis e Políticas</span>
+                            </a>
+                            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                href="#">
+                                <i data-lucide="settings" class="w-5 h-5"></i>
+                                <span class="text-sm font-medium">Configurações</span>
+                            </a>
+                        </nav>
+                    </div>
+                    <div class="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800">
+                        <div class="bg-primary/5 rounded-xl p-4">
+                            <p class="text-slate-900 dark:text-white text-sm font-bold">Segurança do Sistema</p>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-1">Conformidade com a LGPD ativa</p>
+                            <div class="flex items-center gap-2 mt-3">
+                                <div class="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="bg-primary h-full w-4/5"></div>
+                                </div>
+                                <span class="text-xs font-bold text-primary text-nowrap">80% Auditado</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                <div class="flex-1 flex flex-col p-4 md:p-8 gap-8 w-full">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Bem-vindo,
+                                Administrador</h1>
+                            <p class="text-slate-500 dark:text-slate-400">Resumo operacional e de segurança — sede Goiânia
+                                Região.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                class="px-5 h-11 bg-primary text-white rounded-lg text-sm font-bold hover:bg-blue-700 shadow-md flex items-center gap-2">
+                                <i data-lucide='user-plus' class='w-5 h-5'></i> Novo Usuário
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div
+                            class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p class="text-slate-500 text-xs font-bold uppercase mb-2">Usuários Ativos</p>
+                            <p class="text-2xl font-black text-primary dark:text-white">1.248</p>
+                            <div class="flex items-center gap-1 mt-2 text-emerald-500 text-xs font-bold">
+                                <i data-lucide='trending-up' class='w-4 h-4'></i> +12% este mês
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p class="text-slate-500 text-xs font-bold uppercase mb-2">Alertas de Segurança</p>
+                            <p class="text-2xl font-black text-rose-600">03</p>
+                            <div class="flex items-center gap-1 mt-2 text-rose-500 text-xs font-bold">
+                                <i data-lucide='alert-circle' class='w-4 h-4'></i> Ação requerida
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p class="text-slate-500 text-xs font-bold uppercase mb-2">Sincronização</p>
+                            <p class="text-2xl font-black text-slate-900 dark:text-white">12m atrás</p>
+                            <div class="flex items-center gap-1 mt-2 text-slate-400 text-xs font-bold">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Status: Normal
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <p class="text-slate-500 text-xs font-bold uppercase mb-2">Auditores Online</p>
+                            <p class="text-2xl font-black text-primary dark:text-white">14</p>
+                            <div class="flex items-center gap-1 mt-2 text-emerald-500 text-xs font-bold">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i> Sede — Goiânia
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div
+                            class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                            <div
+                                class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
+                                <h3 class="font-bold text-slate-900 dark:text-white">Atividades Recentes de Acesso</h3>
+                            </div>
+                            <div class="p-0">
+                                <table class="w-full text-left">
+                                    <thead
+                                        class="bg-slate-50/50 dark:bg-slate-800/20 text-[10px] font-bold uppercase text-slate-400">
+                                        <tr>
+                                            <th class="px-6 py-3">Usuário</th>
+                                            <th class="px-6 py-3">Ação</th>
+                                            <th class="px-6 py-3">Data</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                        <tr class="text-sm">
+                                            <td class="px-6 py-4 font-bold">Roberto Mendes</td>
+                                            <td class="px-6 py-4">Login via 2FA</td>
+                                            <td class="px-6 py-3 text-slate-500">Hoje, 15:45</td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td class="px-6 py-4 font-bold">Luciana Costa</td>
+                                            <td class="px-6 py-4">Alteração de Perfil</td>
+                                            <td class="px-6 py-3 text-slate-500">Ontem, 09:12</td>
+                                        </tr>
+                                        <tr class="text-sm">
+                                            <td class="px-6 py-4 font-bold">Carlos Silva</td>
+                                            <td class="px-6 py-4">Solicitação de Acesso</td>
+                                            <td class="px-6 py-3 text-slate-500">Ontem, 08:30</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 text-white rounded-xl p-6 shadow-xl relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+                            <h3 class="text-lg font-bold mb-6 flex items-center gap-2 relative z-10">
+                                <i data-lucide='shield' class='text-gold w-5 h-5'></i> Status
+                                de Auditoria
+                            </h3>
+                            <div class="space-y-6 relative z-10">
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase mb-1">Módulos Auditados</p>
+                                    <p class="text-2xl font-black leading-none">08 de 10</p>
+                                </div>
+                                <hr class="border-white/10" />
+                                <div class="space-y-3">
+                                    <p class="text-xs text-slate-400 font-bold uppercase">Últimos Relatórios</p>
+                                    <div
+                                        class="flex items-center justify-between text-sm hover:text-gold transition-colors cursor-pointer">
+                                        <span>Relatório_Mensal.pdf</span>
+                                        <i data-lucide='file-text' class='w-4 h-4'></i>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between text-sm hover:text-gold transition-colors cursor-pointer">
+                                        <span>Acessos_Região1.csv</span>
+                                        <i data-lucide='file-spreadsheet' class='w-4 h-4'></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

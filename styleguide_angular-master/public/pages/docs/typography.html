@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Tipografia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="doc-layout">
+
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title" style="font-family: Arial, sans-serif;">Tipografia</h1>
+                <p class="doc-subtitle">A tipografia oficial da GOINFRA utiliza a família **Arial**, garantindo sobriedade
+                    e legibilidade institucional.</p>
+            </header>
+
+            <section id="especificacoes" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6" style="font-family: Arial, sans-serif;">Especificações</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Regular</p>
+                        <p class="text-3xl" style="font-family: Arial, sans-serif;">Arial Regular</p>
+                        <p class="text-xs text-slate-500 mt-2">Textos, legendas e notas.</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Italic</p>
+                        <p class="text-3xl italic" style="font-family: Arial, sans-serif;">Arial Italic</p>
+                        <p class="text-xs text-slate-500 mt-2">Destaques eventuais.</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-200 rounded-xl">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Bold</p>
+                        <p class="text-3xl font-bold" style="font-family: Arial, sans-serif;">Arial Bold</p>
+                        <p class="text-xs text-slate-500 mt-2">Destaques eventuais.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="headings" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6" style="font-family: Arial, sans-serif;">Cabeçalhos (Headings)</h2>
+                <div class="doc-preview !block space-y-6" style="font-family: Arial, sans-serif;">
+                    <div class="pb-4 border-b border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">H1 / 36px / Bold</p>
+                        <h1 class="font-bold text-slate-900" style="font-size: var(--font-size-h1)">O futuro da Gestão
+                            Pública</h1>
+                    </div>
+                    <div class="pb-4 border-b border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">H2 / 30px / Bold</p>
+                        <h2 class="font-bold text-slate-900" style="font-size: var(--font-size-h2)">O futuro da Gestão
+                            Pública</h2>
+                    </div>
+                    <div class="pb-4 border-b border-slate-100">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">H3 / 24px / Bold</p>
+                        <h3 class="font-bold text-slate-900" style="font-size: var(--font-size-h3)">O futuro da Gestão
+                            Pública</h3>
+                    </div>
+                    <div class="pb-4">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">H4 / 20px / Bold</p>
+                        <h4 class="font-bold text-slate-900" style="font-size: var(--font-size-h4)">O futuro da Gestão
+                            Pública</h4>
+                    </div>
+                </div>
+                <div class="doc-code-container">
+                    <button class="doc-copy-btn">Copy</button>
+                    <pre class="doc-code"><code>/* Tipografia Institucional GOINFRA */
+body {
+    font-family: 'Arial', sans-serif;
+}
+
+h1 { font-size: 2.25rem; font-weight: 700; }
+h2 { font-size: 1.875rem; font-weight: 700; }
+h3 { font-size: 1.5rem; font-weight: 700; }
+h4 { font-size: 1.25rem; font-weight: 700; }</code></pre>
+                </div>
+            </section>
+
+            <section id="body-text" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6" style="font-family: Arial, sans-serif;">Corpo de Texto</h2>
+                <div class="doc-preview !block text-left" style="font-family: Arial, sans-serif;">
+                    <div class="max-w-3xl space-y-6">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase mb-2">Arial Regular (Corpo / Legendas)
+                            </p>
+                            <p class="text-slate-700 leading-relaxed">
+                                A cor, como um componente fundamental da identidade visual da logomarca, deve ser sempre
+                                utilizada de maneira correta e consistente. Todo empenho possível deve ser empreendido
+                                para equiparar visualmente as cores aqui especificadas, independentemente do tipo de
+                                impressão, papel, material ou superfície utilizada.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase mb-2">Arial Italic (Destaques)</p>
+                            <p class="text-slate-700 leading-relaxed italic">
+                                O uso incorreto das cores enfraquece o impacto da logomarca e reduz a sua efetividade.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase mb-2">Arial Bold (Destaques)</p>
+                            <p class="text-slate-700 leading-relaxed font-bold">
+                                Todo empenho possível deve ser empreendido para equiparar visualmente as cores aqui
+                                especificadas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../pages/docs/doc-layout.js"></script>
+</body>
+
+</html>

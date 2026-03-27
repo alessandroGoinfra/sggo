@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Stepper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Passo a Passo (Stepper)</h1>
+                <p class="doc-subtitle">Indica o progresso através de uma sequência de etapas lógicas numeradas
+                    (inspirado no Preline UI).</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Stepper Horizontal</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full flex-col p-8">
+
+                            <!-- Stepper -->
+                            <ul class="relative flex flex-row gap-x-2">
+                                <!-- Step 1 (Completed) -->
+                                <li class="flex items-center gap-x-2 shrink basis-0 flex-1 group">
+                                    <div
+                                        class="min-w-7 min-h-7 inline-flex justify-center items-center text-xs align-middle">
+                                        <span
+                                            class="size-7 flex justify-center items-center shrink-0 bg-[#10B981] font-medium text-white rounded-full">
+                                            <i data-lucide="check" class="w-4 h-4"></i>
+                                        </span>
+                                        <span class="ms-2 block text-sm font-medium text-slate-800">
+                                            Identificação
+                                        </span>
+                                    </div>
+                                    <div class="w-full h-px flex-1 bg-slate-200 group-last:hidden"></div>
+                                </li>
+                                <!-- Step 2 (Active) -->
+                                <li class="flex items-center gap-x-2 shrink basis-0 flex-1 group">
+                                    <div
+                                        class="min-w-7 min-h-7 inline-flex justify-center items-center text-xs align-middle">
+                                        <span
+                                            class="size-7 flex justify-center items-center shrink-0 bg-[#00B140] font-medium text-white rounded-full">
+                                            2
+                                        </span>
+                                        <span class="ms-2 block text-sm font-medium text-[#00B140]">
+                                            Documentos
+                                        </span>
+                                    </div>
+                                    <div class="w-full h-px flex-1 bg-slate-200 group-last:hidden"></div>
+                                </li>
+                                <!-- Step 3 (Pending) -->
+                                <li class="flex items-center gap-x-2 shrink basis-0 flex-1 group">
+                                    <div
+                                        class="min-w-7 min-h-7 inline-flex justify-center items-center text-xs align-middle">
+                                        <span
+                                            class="size-7 flex justify-center items-center shrink-0 bg-slate-100 font-medium text-slate-500 rounded-full">
+                                            3
+                                        </span>
+                                        <span class="ms-2 block text-sm font-medium text-slate-500">
+                                            Revisão Final
+                                        </span>
+                                    </div>
+                                    <div class="w-full h-px flex-1 bg-slate-200 group-last:hidden"></div>
+                                </li>
+                            </ul>
+                            <!-- End Stepper -->
+
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Stepper Horizontal --&gt;
+&lt;ul class="relative flex flex-row gap-x-2"&gt;
+    &lt;!-- Concluído --&gt;
+    &lt;li class="flex items-center gap-x-2 shrink basis-0 flex-1 group"&gt;
+        &lt;div class="min-w-7 min-h-7 inline-flex justify-center items-center text-xs align-middle"&gt;
+            &lt;span class="size-7 flex justify-center items-center shrink-0 bg-[#10B981] text-white rounded-full"&gt;
+                &lt;i data-lucide="check" class="w-4 h-4"&gt;&lt;/i&gt;
+            &lt;/span&gt;
+            &lt;span class="ms-2 block text-sm font-medium text-slate-800"&gt;Etapa 1&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="w-full h-px flex-1 bg-slate-200 group-last:hidden"&gt;&lt;/div&gt;
+    &lt;/li&gt;
+    
+    &lt;!-- Ativo --&gt;
+    &lt;li class="flex items-center gap-x-2 shrink basis-0 flex-1 group"&gt;
+        &lt;div class="min-w-7 min-h-7 inline-flex justify-center items-center text-xs align-middle"&gt;
+            &lt;span class="size-7 flex justify-center items-center shrink-0 bg-[#00B140] text-white rounded-full"&gt;2&lt;/span&gt;
+            &lt;span class="ms-2 block text-sm font-medium text-[#00B140]"&gt;Etapa 2&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="w-full h-px flex-1 bg-slate-200 group-last:hidden"&gt;&lt;/div&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

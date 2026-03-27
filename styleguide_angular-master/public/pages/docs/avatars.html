@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Avatares</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Avatares (Avatars)</h1>
+                <p class="doc-subtitle">Componentes visuais para representar usuários e perfis no sistema.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Variantes de Forma e Conteúdo</h2>
+                <div class="doc-variant-table">
+                    <!-- Foto Redondo -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <img src="https://i.pravatar.cc/150?img=33" alt="Avatar"
+                                class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm">
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;img src="..." alt="Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Foto Quadrado Arredondado -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <img src="https://i.pravatar.cc/150?img=68" alt="Avatar"
+                                class="w-12 h-12 rounded-xl object-cover border-2 border-white shadow-sm">
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;img src="..." alt="Avatar" class="w-12 h-12 rounded-xl object-cover border-2 border-white shadow-sm"&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Iniciais (cor primária) -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div
+                                class="w-12 h-12 rounded-full bg-[#00B140] text-white flex items-center justify-center font-bold shadow-sm">
+                                JS</div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;div class="w-12 h-12 rounded-full bg-[#00B140] text-white flex items-center justify-center font-bold shadow-sm"&gt;JS&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Ícone Padrão -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div
+                                class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center border border-slate-200">
+                                <i data-lucide="user" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center border border-slate-200"&gt;
+    &lt;i data-lucide="user" class="w-6 h-6"&gt;&lt;/i&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-sizes" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Tamanhos</h2>
+                <div class="doc-variant-table">
+                    <!-- Pequeno -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div
+                                class="w-8 h-8 rounded-full bg-[#FDE100] text-white flex items-center justify-center text-xs font-bold shadow-sm">
+                                SM</div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;div class="w-8 h-8 rounded-full bg-[#FDE100] text-white flex items-center justify-center text-xs font-bold"&gt;SM&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Médio / Padrão -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div
+                                class="w-12 h-12 rounded-full bg-[#00B140] text-white flex items-center justify-center text-base font-bold shadow-sm">
+                                MD</div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;div class="w-12 h-12 rounded-full bg-[#00B140] text-white flex items-center justify-center text-base font-bold"&gt;MD&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Grande -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div
+                                class="w-16 h-16 rounded-full bg-[#2D4B9B] text-white flex items-center justify-center text-xl font-bold shadow-sm">
+                                LG</div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;div class="w-16 h-16 rounded-full bg-[#2D4B9B] text-white flex items-center justify-center text-xl font-bold"&gt;LG&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

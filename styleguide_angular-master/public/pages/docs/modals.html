@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP Styleguide - Modais (Modals)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Modal Preview Helper */
+        .modal-overlay-preview {
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Modais (Modals)</h1>
+                <p class="doc-subtitle">Diálogos sobrepostos para ações que requerem foco total do usuário ou
+                    confirmações críticas.</p>
+            </header>
+
+            <section id="section-structure" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Estrutura</h2>
+                <div class="doc-variant-table">
+                    <!-- Standard Modal Preview -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="modal-overlay-preview">
+                                <div class="sgp-modal">
+                                    <div class="sgp-modal__header">
+                                        <h3 class="sgp-modal__title">Ação de Confirmação</h3>
+                                        <button class="sgp-modal__close-btn"><i data-lucide="x"
+                                                class="w-5 h-5"></i></button>
+                                    </div>
+                                    <div class="sgp-modal__body">
+                                        <p>Você está prestes a alterar as permissões deste usuário. Esta ação será
+                                            registrada em log conforme a portaria normativa vigente.</p>
+                                    </div>
+                                    <div class="sgp-modal__footer">
+                                        <button class="sgp-btn sgp-btn--neutral sgp-btn--sm">Cancelar</button>
+                                        <button class="sgp-btn sgp-btn--primary sgp-btn--sm">Confirmar
+                                            Alteração</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="sgp-modal-overlay"&gt;
+    &lt;div class="sgp-modal"&gt;
+        &lt;div class="sgp-modal__header"&gt;
+            &lt;h3 class="sgp-modal__title"&gt;Título&lt;/h3&gt;
+            &lt;button class="sgp-modal__close-btn"&gt;&lt;i data-lucide="x"&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="sgp-modal__body"&gt; ... &lt;/div&gt;
+        &lt;div class="sgp-modal__footer"&gt;
+            &lt;button class="sgp-btn sgp-btn--neutral sgp-btn--sm"&gt;Cancelar&lt;/button&gt;
+            &lt;button class="sgp-btn sgp-btn--primary sgp-btn--sm"&gt;Confirmar&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-accessibility" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Instruções de Acessibilidade</h2>
+                <div class="prose max-w-none text-slate-700 text-sm leading-relaxed">
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Focus Trap:</strong> Ao abrir o modal, o foco deve ser movido para dentro dele e
+                            nunca deve sair até que seja fechado.</li>
+                        <li><strong>ESC Key:</strong> O modal deve fechar automaticamente ao pressionar a tecla Escape.
+                        </li>
+                        <li><strong>Overlay:</strong> O fundo deve escurecer para 40% de opacidade para criar contraste
+                            e foco.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

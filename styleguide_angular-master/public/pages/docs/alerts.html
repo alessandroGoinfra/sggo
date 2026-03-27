@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Alertas & Feedback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Alert Component Styles */
+        .sgp-alert {
+            display: flex;
+            gap: 16px;
+            padding: 20px 24px;
+            border-radius: var(--radius-xl);
+            border: 1px solid transparent;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .sgp-alert__icon {
+            color: var(--brand-primary);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sgp-alert__content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sgp-alert__title {
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+
+        .sgp-alert__message {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        /* Varíantes Semânticas */
+        .sgp-alert--info {
+            background-color: #EFF6FF;
+            /* blue-50 */
+            border-color: #DBEAFE;
+            /* blue-100 */
+        }
+
+        .sgp-alert--info .sgp-alert__title {
+            color: #1E40AF;
+        }
+
+        .sgp-alert--info .sgp-alert__icon {
+            color: #1E40AF;
+        }
+
+        .sgp-alert--success {
+            background-color: #F0FDF4;
+            /* green-50 */
+            border-color: #DCFCE7;
+            /* green-100 */
+        }
+
+        .sgp-alert--success .sgp-alert__title {
+            color: #166534;
+        }
+
+        .sgp-alert--success .sgp-alert__icon {
+            color: #166534;
+        }
+
+        .sgp-alert--warning {
+            background-color: #FFFBEB;
+            /* amber-50 */
+            border-color: #FEF3C7;
+            /* amber-100 */
+        }
+
+        .sgp-alert--warning .sgp-alert__title {
+            color: #92400E;
+        }
+
+        .sgp-alert--warning .sgp-alert__icon {
+            color: #92400E;
+        }
+
+        .sgp-alert--error {
+            background-color: #FEF2F2;
+            /* red-50 */
+            border-color: #FEE2E2;
+            /* red-100 */
+        }
+
+        .sgp-alert--error .sgp-alert__title {
+            color: #991B1B;
+        }
+
+        .sgp-alert--error .sgp-alert__icon {
+            color: #991B1B;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Alertas & Feedback</h1>
+                <p class="doc-subtitle">Mensagens de sistema para orientar o usuário sobre restrições, sucessos ou
+                    validações normativas.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Estados</h2>
+                <div class="doc-variant-table">
+                    <!-- Info Alert -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-alert sgp-alert--info">
+                                <div class="sgp-alert__icon"><i data-lucide="lightbulb" class="w-6 h-6"></i></div>
+                                <div class="sgp-alert__content">
+                                    <h4 class="sgp-alert__title">Restrição de Alçada</h4>
+                                    <p class="sgp-alert__message">O Administrador Regional não pode conceder privilégios
+                                        superiores ao seu próprio nível. Todas as delegações são registradas para
+                                        auditoria.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="sgp-alert sgp-alert--info"&gt;
+    &lt;div class="sgp-alert__icon"&gt;&lt;i data-lucide="lightbulb"&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;div class="sgp-alert__content"&gt;
+        &lt;h4 class="sgp-alert__title"&gt;Título&lt;/h4&gt;
+        &lt;p class="sgp-alert__message"&gt;Mensagem informativa...&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Success Alert -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-alert sgp-alert--success">
+                                <div class="sgp-alert__icon"><i data-lucide="check-circle-2" class="w-6 h-6"></i></div>
+                                <div class="sgp-alert__content">
+                                    <h4 class="sgp-alert__title">Ação Concluída</h4>
+                                    <p class="sgp-alert__message">As alterações foram sincronizadas com sucesso com a
+                                        Normativa GOINFRA.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;div class="sgp-alert sgp-alert--success"&gt;...&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Warning Alert -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-alert sgp-alert--warning">
+                                <div class="sgp-alert__icon"><i data-lucide="alert-triangle" class="w-6 h-6"></i></div>
+                                <div class="sgp-alert__content">
+                                    <h4 class="sgp-alert__title">Atenção Necessária</h4>
+                                    <p class="sgp-alert__message">Este perfil possui acesso a sistemas sensíveis.
+                                        Verifique as credenciais antes de confirmar.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre
+                                class="doc-code"><code>&lt;div class="sgp-alert sgp-alert--warning"&gt;...&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-props" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Props / Classes Disponíveis</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse bg-white rounded-lg overflow-hidden shadow-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500">Classe</th>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500">Descrição</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-sans text-sm">
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-alert</td>
+                                <td class="px-6 py-4">Box de mensagem com ícone e texto. Possui cantos arredondados
+                                    (radius-xl).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-alert--info</td>
+                                <td class="px-6 py-4">Cores azuis. Para dicas, ajuda ou informações gerais.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-alert--success</td>
+                                <td class="px-6 py-4">Cores verdes. Para confirmações de sucesso.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-alert--warning</td>
+                                <td class="px-6 py-4">Cores amarelas/âmbar. Para avisos ou ações perigosas.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono text-brand-primary">.sgp-alert--error</td>
+                                <td class="px-6 py-4">Cores vermelhas. Para erros de sistema ou validação.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

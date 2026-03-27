@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                        "brand-blue": "#2D4B9B",
+                        "text-primary": "#1A202C",
+                        "text-secondary": "#4A5568",
+                        "neutral-300": "#E2E8F0",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#0a0a0a",
+                        "primary": "#00B140",
+                        "secondary": "#2D4B9B",
+                    },
+                    spacing: {
+                        'xxs': '4px',
+                        'xs': '8px',
+                        'sm': '16px',
+                        'md': '24px',
+                        'lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Mock Dashboard Styles for Documentation */
+        .preview-dashboard {
+            background: #F8FAFC;
+            border-radius: 8px;
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid var(--neutral-300);
+        }
+
+        .preview-header {
+            height: 40px;
+            background: white;
+            border-bottom: 1px solid var(--neutral-300);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 12px;
+        }
+
+        .preview-sidebar {
+            width: 120px;
+            background: white;
+            border-right: 1px solid var(--neutral-300);
+            min-height: 200px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .preview-content {
+            flex: 1;
+            padding: 24px;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .preview-stat-card {
+            background: white;
+            border: 1px solid var(--neutral-300);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .preview-bar {
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Dashboard</h1>
+                <p class="doc-subtitle">Layout de painel administrativo para monitoramento e gestão.</p>
+            </header>
+
+            <section class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Estrutura de Página</h2>
+                <div class="doc-variant-table">
+                    <!-- Dashboard Template Documentation -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="preview-dashboard flex">
+                                <div class="preview-sidebar">
+                                    <div class="preview-bar w-full"></div>
+                                    <div class="preview-bar w-3/4"></div>
+                                    <div class="preview-bar w-5/6"></div>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="preview-header">
+                                        <div class="preview-bar w-40"></div>
+                                        <div class="ml-auto flex gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-slate-200"></div>
+                                            <div class="w-6 h-6 rounded-full bg-slate-200"></div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-content">
+                                        <div class="preview-bar w-1/3 mb-6 h-6 bg-slate-300"></div>
+                                        <div class="preview-grid">
+                                            <div class="preview-stat-card">
+                                                <div class="preview-bar w-1/2 mb-2"></div>
+                                                <div class="preview-bar w-1/4 h-6"></div>
+                                            </div>
+                                            <div class="preview-stat-card">
+                                                <div class="preview-bar w-1/2 mb-2"></div>
+                                                <div class="preview-bar w-1/4 h-6"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- Estrutura Base --&gt;
+&lt;div class="flex min-h-screen bg-[#F8FAFC]"&gt;
+    &lt;aside class="w-64 bg-white border-r ..."&gt; ... &lt;/aside&gt;
+    &lt;main class="flex-1 flex flex-col"&gt;
+        &lt;header class="h-16 bg-white border-b ..."&gt; ... &lt;/header&gt;
+        &lt;div class="p-8 space-y-8"&gt; ... &lt;/div&gt;
+    &lt;/main&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Componentes de Resumo (Stats)</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div
+                                class="flex flex-col p-6 bg-white border border-neutral-300 rounded-lg shadow-sm w-full max-w-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="p-2.5 bg-[#E8F8EF] text-[#00B140] rounded-lg">
+                                        <i data-lucide="users" size="24"></i>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-black uppercase bg-neutral-100 text-slate-500 px-2 py-1 rounded">Total</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900 mb-1">1.284</h3>
+                                <p class="text-sm font-bold text-slate-900 mb-1">Perfis Ativos</p>
+                                <p class="text-xs text-slate-500">7% a mais que o mês passado</p>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn">Copy</button>
+                            <pre class="doc-code"><code>&lt;!-- AdminCard (Stats) --&gt;
+&lt;div class="flex flex-col p-6 bg-white border rounded-lg shadow-sm"&gt;
+    &lt;Icon /&gt;
+    &lt;h3&gt;1.284&lt;/h3&gt;
+    &lt;p&gt;Título&lt;/p&gt;
+    &lt;p&gt;Descrição&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

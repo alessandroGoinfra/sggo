@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP Styleguide - Colunas (Columns)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+        }
+
+        .col-placeholder {
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Colunas (Layout Columns)</h1>
+                <p class="doc-subtitle">Sistemas de grade flexíveis para organização de conteúdo em 2 ou 3 colunas.</p>
+            </header>
+
+            <section id="section-2-cols" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Grade de 2 Colunas</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-grid sgp-grid--2">
+                                <div class="col-placeholder">Coluna 1</div>
+                                <div class="col-placeholder">Coluna 2</div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="sgp-grid sgp-grid--2"&gt;
+    &lt;div&gt; Conteúdo 1 &lt;/div&gt;
+    &lt;div&gt; Conteúdo 2 &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-3-cols" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Grade de 3 Colunas</h2>
+                <div class="doc-variant-table">
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview">
+                            <div class="sgp-grid sgp-grid--3">
+                                <div class="col-placeholder">Coluna 1</div>
+                                <div class="col-placeholder">Coluna 2</div>
+                                <div class="col-placeholder">Coluna 3</div>
+                            </div>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;div class="sgp-grid sgp-grid--3"&gt;
+    &lt;div&gt; Conteúdo 1 &lt;/div&gt;
+    &lt;div&gt; Conteúdo 2 &lt;/div&gt;
+    &lt;div&gt; Conteúdo 3 &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="light h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Institucional - GOINFRA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-primary": "#00B140",
+                        "brand-secondary": "#2D4B9B",
+                        "brand-gold": "#FDE100",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        .sidebar-link {
+            border-left: 6px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link.active {
+            background-color: #E8F8EF;
+            border-left-color: #00B140;
+            color: #00B140 !important;
+            font-weight: 800;
+        }
+
+        .sidebar-link.active i {
+            color: #00B140 !important;
+        }
+
+        /* Sidebar Transition & Collapsed State */
+        aside {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        aside.collapsed {
+            width: 85px !important;
+        }
+
+        .sidebar-text, 
+        h2.px-6.py-3,
+        .brand-details {
+            transition: opacity 0.2s ease, transform 0.2s ease, max-width 0.3s ease;
+            opacity: 1;
+            white-space: nowrap;
+            max-width: 300px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        aside.collapsed .sidebar-text, 
+        aside.collapsed h2,
+        aside.collapsed .brand-details {
+            opacity: 0;
+            max-width: 0;
+            transform: translateX(-10px);
+            pointer-events: none;
+        }
+
+        aside.collapsed .sidebar-link {
+            justify-content: center;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            border-left-width: 0 !important;
+        }
+        aside.collapsed .sidebar-link.active {
+            background-color: transparent;
+        }
+
+        /* Collapsed Sidebar Header Adjustment */
+        aside.collapsed .sidebar-header-brand {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            justify-content: center;
+        }
+
+        /* Floating Toggle Button */
+        #toggle-sidebar-btn {
+            position: absolute;
+            right: -15px;
+            top: 44px;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #toggle-sidebar-btn i {
+            transition: transform 0.3s ease;
+        }
+        #toggle-sidebar-btn:hover {
+            border-color: #00B140;
+            color: #00B140;
+        }
+        aside.collapsed #toggle-sidebar-btn i {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 1023px) {
+            #toggle-sidebar-btn {
+                display: none;
+            }
+            aside,
+            aside.collapsed {
+                width: 100% !important;
+            }
+            aside.collapsed .sidebar-text,
+            aside.collapsed h2,
+            aside.collapsed .brand-details {
+                opacity: 1;
+                max-width: 300px;
+                transform: none;
+                pointer-events: auto;
+            }
+            aside.collapsed .sidebar-link {
+                justify-content: flex-start;
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+                border-left-width: 6px !important;
+            }
+            aside.collapsed .sidebar-header-brand {
+                justify-content: flex-start;
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#F0F2F5] dark:bg-[#0a0506] min-h-screen flex flex-col overflow-x-hidden overflow-y-auto lg:overflow-hidden">
+
+    <!-- 1. MASTER HEADER -->
+    <header class="relative flex items-center justify-between border-b-[5px] border-brand-gold bg-gradient-to-r from-[#0A6B35] via-[#118246] to-[#1A9B58] px-4 sm:px-6 md:px-10 py-3 md:py-4 text-white z-50 shrink-0 shadow-lg">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-10 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="relative z-10 flex items-center min-w-0 gap-3 sm:gap-4">
+            <a href="/" class="flex items-center min-w-0 gap-2 sm:gap-3 text-white hover:opacity-80 transition-opacity">
+                <div class="h-11 w-11 shrink-0 flex items-center justify-center bg-white rounded-full border-2 border-brand-gold p-1.5 shadow-sm">
+                    <img src="../../assets/imgs/goinfra-logo.svg" alt="GOINFRA" class="h-full w-full object-contain object-center" />
+                </div>
+                <div class="flex flex-col min-w-0">
+                    <span class="text-[10px] font-bold text-white/80 uppercase tracking-widest leading-none">GOINFRA · GOIÁS</span>
+                    <h2 class="text-white text-xs sm:text-sm md:text-base font-bold leading-tight tracking-tight truncate">Infraestrutura e soluções digitais</h2>
+                </div>
+            </a>
+        </div>
+
+        <div class="relative z-10 flex items-center gap-3 sm:gap-6">
+            <div class="hidden lg:flex items-center gap-6">
+                <a href="#" class="text-white/80 text-sm font-medium hover:text-white transition-colors">Início</a>
+                <a href="#" class="text-white/80 text-sm font-medium hover:text-white transition-colors">Sistemas</a>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 bg-white/10 rounded-full pl-1 pr-3 py-1 border border-white/20">
+                <div class="size-8 rounded-full bg-gradient-to-br from-brand-secondary to-amber-400 flex items-center justify-center text-white text-[11px] font-semibold shadow-inner">
+                    SG
+                </div>
+                <span class="text-white text-xs font-bold hidden md:block">Design System</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
+        <!-- 2. MASTER SIDEBAR -->
+        <aside class="w-full lg:w-72 bg-white dark:bg-[#0a0f0c] border-b lg:border-b-0 lg:border-r border-[#e2e8f0] dark:border-[#1a2e24] flex flex-col shrink-0 lg:h-full overflow-visible relative">
+            
+            <!-- Floating Toggle Button -->
+            <button id="toggle-sidebar-btn" onclick="toggleSidebar()">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Brand/Header -->
+            <div class="sidebar-header-brand p-6 border-b border-slate-50 dark:border-[#1a2e24] flex items-center gap-3 shrink-0">
+                <div class="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-white p-1.5 shadow-md ring-1 ring-slate-200 dark:ring-slate-600 dark:bg-slate-800">
+                    <img src="../../assets/imgs/goinfra-logo.svg" alt="GOINFRA" class="h-full w-full object-contain" />
+                </div>
+                <div class="brand-details">
+                    <h3 class="text-slate-900 dark:text-white leading-tight font-semibold">GOINFRA</h3>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-tighter">Governo de Goiás</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto pt-0 space-y-1">
+                <h2 class="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Navegação</h2>
+                <button class="sidebar-link active w-full text-left flex items-center gap-3 px-6 py-3 text-sm font-bold">
+                    <i data-lucide="home" class="w-4 h-4 shrink-0"></i> <span class="sidebar-text">Meu Ambiente</span>
+                </button>
+                <button class="sidebar-link w-full text-left flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-600 dark:text-gray-400 hover:bg-slate-50 transition-all">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i> <span class="sidebar-text">Eventos de aprendizagem</span>
+                </button>
+                <button class="sidebar-link w-full text-left flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-600 dark:text-gray-400 hover:bg-slate-50 transition-all">
+                    <i data-lucide="layers" class="w-4 h-4 shrink-0"></i> <span class="sidebar-text">Trilhas</span>
+                </button>
+
+                <h2 class="px-6 py-3 text-[11px] font-semibold text-slate-400 uppercase tracking-widest mt-6 mb-2">GERENCIAR</h2>
+                <button class="sidebar-link w-full text-left flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-600 dark:text-gray-400 hover:bg-slate-50 transition-all">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i> <span class="sidebar-text">Gráficos</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- 3. MAIN WORKSPACE -->
+        <main class="flex-1 min-h-0 flex flex-col bg-slate-50 dark:bg-background-dark overflow-y-auto overflow-x-hidden relative p-4 sm:p-6 md:p-8 lg:p-10">
+            <div class="mb-6 md:mb-8 flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4 md:pb-6 shrink-0">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 dark:text-white mb-2 tracking-tight">Painel de Controle</h1>
+                    <p class="text-slate-500 text-sm sm:text-base md:text-lg">Visão geral das métricas e gestão do sistema.</p>
+                </div>
+            </div>
+
+            <div class="flex-1 min-h-[220px]">
+                <div class="border-2 border-dashed border-slate-300 dark:border-white/5 rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-14 lg:p-20 flex flex-col items-center justify-center text-slate-400">
+                    <i data-lucide="layout" class="w-12 h-12 mb-4 opacity-20"></i>
+                    <p class="italic text-sm sm:text-base md:text-lg text-center">Espaço reservado para o conteúdo da página.</p>
+                </div>
+            </div>
+
+            <!-- 4. MASTER FOOTER -->
+            <footer class="w-full mt-6 md:mt-8 pt-5 md:pt-6 border-t border-slate-200 dark:border-white/5 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-slate-400">
+                <div>
+                    <h4 class="font-bold text-brand-primary uppercase text-[10px] tracking-widest mb-2">Localização</h4>
+                    <p class="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Goiânia/GO — GOINFRA</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-brand-primary uppercase text-[10px] tracking-widest mb-2">Contato</h4>
+                    <p class="text-[11px] leading-tight text-slate-500 dark:text-slate-400">Governo do Estado de Goiás</p>
+                </div>
+                <div class="flex md:justify-end items-center opacity-80 hover:opacity-100 transition-opacity">
+                    <img src="../../assets/imgs/goinfra-footer-logo.png" alt="" class="h-8 w-auto object-contain" />
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function toggleSidebar() {
+            document.querySelector('aside').classList.toggle('collapsed');
+        }
+    </script>
+</body>
+
+</html>

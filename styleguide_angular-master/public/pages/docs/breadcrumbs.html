@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOINFRA Styleguide - Breadcrumbs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+</head>
+
+<body>
+    <div class="doc-layout">
+        <main class="doc-main">
+            <header class="doc-header">
+                <h1 class="doc-title">Migalhas de Pão (Breadcrumbs)</h1>
+                <p class="doc-subtitle">Navegação estrutural que ajuda os usuários a entenderem sua localização no
+                    sistema.</p>
+            </header>
+
+            <section id="section-variants" class="doc-section">
+                <h2 class="text-2xl font-bold mb-6">Estilos de Separadores</h2>
+                <div class="doc-variant-table">
+                    <!-- Chevron -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full">
+                            <nav aria-label="Breadcrumb">
+                                <ol class="flex items-center text-sm space-x-2">
+                                    <li>
+                                        <a href="#"
+                                            class="text-slate-500 hover:text-[#00B140] transition-colors flex flex-row items-center gap-1">
+                                            <i data-lucide="home" class="w-4 h-4"></i> Início
+                                        </a>
+                                    </li>
+                                    <li><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></li>
+                                    <li>
+                                        <a href="#"
+                                            class="text-slate-500 hover:text-[#00B140] transition-colors">Sistemas</a>
+                                    </li>
+                                    <li><i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i></li>
+                                    <li class="text-slate-900 font-bold" aria-current="page">Configurações</li>
+                                </ol>
+                            </nav>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol class="flex items-center text-sm space-x-2"&gt;
+        &lt;li&gt;&lt;a href="#" class="text-slate-500 hover:text-[#00B140] transition-colors flex flex-row items-center gap-1"&gt;&lt;i data-lucide="home" class="w-4 h-4"&gt;&lt;/i&gt; Início&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"&gt;&lt;/i&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#" class="text-slate-500 hover:text-[#00B140] transition-colors"&gt;Sistemas&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"&gt;&lt;/i&gt;&lt;/li&gt;
+        &lt;li class="text-slate-900 font-bold" aria-current="page"&gt;Configurações&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Slash -->
+                    <div class="doc-variant-row">
+                        <div class="doc-variant-preview w-full">
+                            <nav aria-label="Breadcrumb">
+                                <ol class="flex items-center text-sm space-x-2">
+                                    <li><a href="#" class="text-[#00B140] hover:underline font-medium">Portal
+                                            Institucional</a></li>
+                                    <li class="text-slate-300 font-black">/</li>
+                                    <li><a href="#" class="text-[#00B140] hover:underline font-medium">Sobre a GOINFRA</a>
+                                    </li>
+                                    <li class="text-slate-300 font-black">/</li>
+                                    <li class="text-slate-600" aria-current="page">Nossa História</li>
+                                </ol>
+                            </nav>
+                        </div>
+                        <div class="doc-code-container">
+                            <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                            <pre class="doc-code"><code>&lt;nav aria-label="Breadcrumb"&gt;
+    &lt;ol class="flex items-center text-sm space-x-2"&gt;
+        &lt;li&gt;&lt;a href="#" class="text-[#00B140] hover:underline font-medium"&gt;Portal Institucional&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="text-slate-300 font-black"&gt;/&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#" class="text-[#00B140] hover:underline font-medium"&gt;Sobre a GOINFRA&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="text-slate-300 font-black"&gt;/&lt;/li&gt;
+        &lt;li class="text-slate-600" aria-current="page"&gt;Nossa História&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../pages/docs/doc-layout.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>

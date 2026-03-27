@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP Styleguide - Editor de Texto Rico (Colar)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        .editor-container {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .editor-container {
+            background: #0a0f0c;
+            border-color: #1a2e24;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .editor-toolbar {
+            padding: 8px 16px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 4px;
+        }
+
+        .dark .editor-toolbar {
+            background: #11080a;
+            border-color: #1a2e24;
+        }
+
+        .editor-btn {
+            padding: 6px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            color: #64748b;
+        }
+
+        .editor-btn:hover {
+            color: var(--brand-primary);
+            background: #fff;
+        }
+
+        .dark .editor-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .editor-content {
+            min-height: 200px;
+            padding: 24px;
+            outline: none;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #334155;
+            background: #fff;
+        }
+
+        .dark .editor-content {
+            background: #0a0f0c;
+            color: #CBD5E1;
+        }
+
+        .editor-content:empty:before {
+            content: attr(data-placeholder);
+            color: #94a3b8;
+        }
+
+        .placeholder-text {
+            color: #94a3b8;
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-background-dark">
+    <div class="doc-layout">
+        <main class="doc-main p-8">
+            <header class="doc-header mb-12">
+                <h1 class="text-4xl font-black text-brand-primary mb-4">Editor de Texto Rico (Colar)</h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400">Componente que permite a inclusão de conteúdo
+                    formatado (Links, Tabelas, Negrito) ao colar da área de transferência.</p>
+            </header>
+
+            <!-- Demo Section -->
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-bold mb-6">Editor com Preservação de Formatação</h2>
+
+                <div class="bg-white dark:bg-black/10 p-8 rounded-2xl border border-slate-200 dark:border-white/5 mb-6">
+                    <p class="mb-4 text-sm text-slate-500 italic">Dica: Selecione um texto formatado em outra aba (Word,
+                        Web) e cole abaixo.</p>
+
+                    <!-- THE COMPONENT -->
+                    <div class="editor-container max-w-2xl mx-auto">
+                        <div class="editor-toolbar">
+                            <button class="editor-btn" onclick="execCmd('bold')"><i data-lucide="bold"
+                                    class="w-4 h-4"></i></button>
+                            <button class="editor-btn" onclick="execCmd('italic')"><i data-lucide="italic"
+                                    class="w-4 h-4"></i></button>
+                            <button class="editor-btn" onclick="execCmd('underline')"><i data-lucide="underline"
+                                    class="w-4 h-4"></i></button>
+                            <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-2"></div>
+                            <button class="editor-btn" onclick="execCmd('insertUnorderedList')"><i data-lucide="list"
+                                    class="w-4 h-4"></i></button>
+                            <button class="editor-btn" onclick="execCmd('insertOrderedList')"><i
+                                    data-lucide="list-ordered" class="w-4 h-4"></i></button>
+                        </div>
+                        <div class="editor-content" contenteditable="true" id="rich-editor"
+                            data-placeholder="Cole aqui seu conteúdo formatado..."></div>
+                    </div>
+                </div>
+
+                <div class="doc-code-container relative mt-8">
+                    <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="doc-code"><code>&lt;!-- Editor com ContentEditable --&gt;
+&lt;div class="editor-container"&gt;
+    &lt;div class="editor-toolbar"&gt;
+        &lt;!-- botões de controle --&gt;
+    &lt;/div&gt;
+    &lt;div class="editor-content" contenteditable="true" id="editor"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    // O navegador trata a preservação de formatação nativamente no ContentEditable.
+    function execute(cmd) { document.execCommand(cmd, false, null); }
+&lt;/script&gt;</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts for Demo Interaction -->
+    <script>
+        function execCmd(command) {
+            document.execCommand(command, false, null);
+            document.getElementById('rich-editor').focus();
+        }
+
+        lucide.createIcons();
+    </script>
+    <script src="./doc-layout.js"></script>
+</body>
+
+</html>

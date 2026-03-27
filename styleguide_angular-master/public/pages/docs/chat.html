@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP Styleguide - Chat de Mensagens</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        .chat-container {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .chat-container {
+            background: #11080a;
+            border-color: #1a2e24;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .chat-header {
+            padding: 16px;
+            background: var(--brand-primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background-color: #f7fafc;
+        }
+
+        .dark .chat-messages {
+            background-color: #0d0607;
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .chat-bubble--inbound {
+            align-self: flex-start;
+            background: #fff;
+            color: #2d3748;
+            border-bottom-left-radius: 2px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .dark .chat-bubble--inbound {
+            background: #0a0f0c;
+            color: #CBD5E1;
+            border-color: #1a2e24;
+            border-width: 1px;
+        }
+
+        .chat-bubble--outbound {
+            align-self: flex-end;
+            background: var(--brand-primary);
+            color: #fff;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-input {
+            padding: 16px;
+            background: #fff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dark .chat-input {
+            background: #0a0f0c;
+            border-color: #1a2e24;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 9999px;
+            border: 1px solid #e2e8f0;
+            outline: none;
+            background-color: #f7fafc;
+        }
+
+        .dark .chat-input input {
+            background-color: #0d0607;
+            border-color: #1a2e24;
+            color: #fff;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 2px rgba(158, 24, 48, 0.1);
+        }
+
+        .msg-time {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.7;
+            display: block;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 dark:bg-background-dark">
+    <div class="doc-layout">
+        <main class="doc-main p-8">
+            <header class="doc-header mb-12">
+                <h1 class="text-4xl font-black text-brand-primary mb-4">Chat de Mensagens</h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400">Padrões de interface para conversação em tempo real, suporte ao usuário e chat interno da GOINFRA.</p>
+            </header>
+
+            <!-- Demo Section -->
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-bold mb-6">Exemplo de Conversa</h2>
+
+                <div class="max-w-md mx-auto mb-8">
+                    <!-- THE COMPONENT -->
+                    <div class="chat-container">
+                        <header class="chat-header">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                    <i data-lucide="user" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold leading-none">Suporte GOINFRA</h3>
+                                    <span class="text-[10px] text-white/70 flex items-center gap-1 mt-1">
+                                        <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> Offline
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="bg-white/10 p-2 rounded-lg hover:bg-white/20 transition-all">
+                                <i data-lucide="more-vertical" class="w-5 h-5 text-white"></i>
+                            </button>
+                        </header>
+
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-bubble chat-bubble--inbound">
+                                <span>Bom dia! Como podemos ajudar com sua certidão hoje?</span>
+                                <span class="msg-time">09:12 AM</span>
+                            </div>
+                            <div class="chat-bubble chat-bubble--outbound">
+                                <span>Olá, gostaria de saber o prazo para análise de suspensão de débitos.</span>
+                                <span class="msg-time">09:15 AM</span>
+                            </div>
+                            <div class="chat-bubble chat-bubble--inbound">
+                                <span>O prazo legal é de até 5 dias úteis para pedidos administrativos via Portal Regularize.</span>
+                                <span class="msg-time">09:17 AM</span>
+                            </div>
+                        </div>
+
+                        <div class="chat-input" id="chat-input-area">
+                            <button class="text-slate-400 hover:text-brand-primary">
+                                <i data-lucide="paperclip" class="w-5 h-5"></i>
+                            </button>
+                            <input type="text" placeholder="Digite sua mensagem..." id="msg-field">
+                            <button class="bg-brand-primary text-white p-2 rounded-full hover:scale-105 active:scale-95 transition-all" onclick="sendMessage()">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-code-container relative mt-8">
+                    <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="doc-code"><code>&lt;!-- Chat Bubble Inbound --&gt;
+&lt;div class="chat-bubble chat-bubble--inbound"&gt;
+    &lt;span&gt;Sua mensagem aqui&lt;/span&gt;
+    &lt;span class="msg-time"&gt;09:12 AM&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- Chat Bubble Outbound --&gt;
+&lt;div class="chat-bubble chat-bubble--outbound"&gt;
+    &lt;span&gt;Minha resposta&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts for Demo Interaction -->
+    <script>
+        function sendMessage() {
+            const field = document.getElementById('msg-field');
+            const messages = document.getElementById('chat-messages');
+            
+            if (field.value.trim() === '') return;
+
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble chat-bubble--outbound';
+            bubble.innerHTML = `<span>${field.value}</span><span class="msg-time">agora</span>`;
+            
+            messages.appendChild(bubble);
+            field.value = '';
+            
+            // Scroll to bottom
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Send on enter
+        document.getElementById('msg-field').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        lucide.createIcons();
+    </script>
+    <script src="./doc-layout.js"></script>
+</body>
+
+</html>

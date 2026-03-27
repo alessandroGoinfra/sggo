@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP Styleguide - Acessibilidade</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/doc-styles.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Force demo area styles */
+        #demo-text-area h3 {
+            color: #1e293b !important; /* Default dark */
+        }
+        #demo-text-area p {
+            color: rgb(148 163 184) !important; /* Default slate */
+        }
+
+        /* High Contrast mode MUST win */
+        #demo-text-area.high-contrast-mode h3,
+        #demo-text-area.high-contrast-mode p {
+            color: #fff !important;
+            background-color: #000 !important;
+        }
+
+        /* Toolbar Sticky */
+        .accessibility-toolbar {
+            display: flex;
+            gap: 12px;
+            background: #fff;
+            padding: 12px;
+            border-radius: 9999px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            width: fit-content;
+        }
+
+        .dark .accessibility-toolbar {
+            background: #0a0f0c;
+            border-color: #1a2e24;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        .acc-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+            color: #4A5568;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .acc-btn:hover {
+            background: rgba(158, 24, 48, 0.1);
+            color: #00B140;
+        }
+
+        .acc-btn.active {
+            background: #00B140;
+            color: white;
+        }
+
+        /* High Contrast Support */
+        .high-contrast-mode {
+            filter: contrast(1.5) !important;
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .high-contrast-mode * {
+            background-color: #000 !important;
+            color: #fff !important;
+            border-color: #fff !important;
+        }
+
+        .high-contrast-mode .acc-btn {
+            border: 1px solid white !important;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-background-dark">
+    <div class="doc-layout">
+        <main class="doc-main p-8">
+            <header class="doc-header mb-12">
+                <h1 class="text-4xl font-semibold text-brand-primary mb-4">Acessibilidade</h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400">Ferramentas para garantir que o sistema seja
+                    utilizável por todos, seguindo diretrizes WCAG e identidades robustas.</p>
+            </header>
+
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold">Barra de Acessibilidade (Toolbar)</h2>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- Voice Control Panel -->
+                        <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2">
+                            <i data-lucide="settings-2" class="w-4 h-4 text-slate-400"></i>
+                            <div class="flex flex-col gap-1">
+                                <label class="text-[9px] font-bold uppercase text-slate-400 leading-none">Voz</label>
+                                <select id="voice-select" class="text-xs font-bold text-slate-600 border-none bg-transparent p-0 focus:ring-0 cursor-pointer min-w-[150px]">
+                                    <option value="">Carregando vozes...</option>
+                                </select>
+                            </div>
+                            <div class="w-px h-6 bg-slate-200 mx-2"></div>
+                            <div class="flex flex-col gap-1">
+                                <label class="text-[9px] font-bold uppercase text-slate-400 leading-none">Velocidade</label>
+                                <input type="range" id="voice-rate" min="0.5" max="2" step="0.1" value="1" class="w-20 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-12 rounded-[0.5rem] border border-slate-100 dark:border-white/5 mb-10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] transition-all"
+                    style="background-color: #ffffff !important;">
+                    <div class="flex flex-col items-center gap-10">
+                        <!-- THE COMPONENT -->
+                        <div class="accessibility-toolbar" id="demo-acc-toolbar">
+                            <button class="acc-btn" title="Aumentar Fonte" onclick="adjustFontSize(1)">
+                                <i data-lucide="type" class="w-6 h-6"></i>
+                                <span class="sr-only">Aumentar Texto</span>
+                            </button>
+                            <button class="acc-btn" title="Diminuir Fonte" onclick="adjustFontSize(-1)">
+                                <i data-lucide="type" class="w-4 h-4"></i>
+                                <span class="sr-only">Diminuir Texto</span>
+                            </button>
+                            <div class="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-1"></div>
+                            <button class="acc-btn" title="Alto Contraste" id="contrast-toggle"
+                                onclick="toggleContrast()">
+                                <i data-lucide="contrast" class="w-5 h-5"></i>
+                            </button>
+                            <button class="acc-btn" title="Leitura de Texto" id="read-toggle" onclick="readAloud()">
+                                <i data-lucide="volume-2" class="w-5 h-5"></i>
+                            </button>
+                            <div class="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-1"></div>
+                            <button class="acc-btn flex flex-col items-center justify-center p-1" title="Acessibilidade em Libras (VLibras)" id="libras-toggle" onclick="toggleLibras()">
+                                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-brand-primary" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v10h-2zm0 11h2v2h-2z" style="display:none;"/>
+                                    <path d="M9 14.5c.3 0 .5-.2.5-.5V9.4c0-.2-.2-.4-.4-.4H7.9c-.2 0-.4.2-.4.4v4.6c0 .3.2.5.5.5h1zm3.5-2.5c.3 0 .5-.2.5-.5v-2.1c0-.2-.2-.4-.4-.4h-1.2c-.2 0-.4.2-.4.4v2.1c0 .3.2.5.5.5h1zm3.5-1.5c.3 0 .5-.2.5-.5V9.1c0-.2-.2-.4-.4-.4h-1.2c-.2 0-.4.2-.4.4v1.3c0 .3.2.5.5.5h1zm1.5-3.1c-.1-.1-.3-.2-.4-.2H6.9c-.2 0-.3.1-.4.2-.1.1-.2.3-.2.4v10.1c0 .2.1.3.2.4.1.1.3.2.4.2h10.2c.2 0 .3-.1.4-.2.1-.1.2-.3.2-.4V7.3c0-.1-.1-.3-.2-.4zM7 16V8h10v8H7z"/>
+                                </svg>
+                                <span class="text-[8px] font-bold leading-none mt-0.5">LIBRAS</span>
+                            </button>
+                        </div>
+
+                        <!-- Sample Content to See Effects -->
+                        <div class="max-w-2xl text-center" id="demo-text-area">
+                            <h3 class="text-4xl font-semibold mb-4 tracking-tight">CONTEÚDO DE TESTE</h3>
+                            <p class="text-lg leading-relaxed font-medium">
+                                Este parágrafo serve para demonstrar as ferramentas de acessibilidade acima.
+                                Experimente aumentar a fonte, trocar o contraste ou ouvir o texto sendo lido pela voz do
+                                sistema.
+                                A GOINFRA preza pela inclusão digital em todos os seus sistemas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-code-container relative">
+                    <button class="doc-copy-btn" onclick="copyCode(this)">Copy</button>
+                    <pre class="doc-code"><code>&lt;!-- Barra de Acessibilidade GOINFRA com Libras --&gt;
+&lt;div class="accessibility-toolbar"&gt;
+    &lt;button class="acc-btn" onclick="adjustFontSize(1)"&gt;
+        &lt;i data-lucide="type"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+    &lt;button class="acc-btn" onclick="toggleContrast()"&gt;
+        &lt;i data-lucide="contrast"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+    &lt;button class="acc-btn" onclick="readText()"&gt;
+        &lt;i data-lucide="volume-2"&gt;&lt;/i&gt;
+    &lt;/button&gt;
+    &lt;button class="acc-btn" onclick="toggleLibras()"&gt;
+        &lt;img src="path/to/libras-icon.png" /&gt;
+    &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- Script VLibras --&gt;
+&lt;div vw class="enabled"&gt;
+    &lt;div vw-access-button class="active"&gt;&lt;/div&gt;
+    &lt;div vw-plugin-wrapper&gt;
+        &lt;div class="vw-plugin-top-wrapper"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;script src="https://vlibras.gov.br/app/vlibras-plugin.js"&gt;&lt;/script&gt;
+&lt;script&gt;new window.VLibras.Widget('https://vlibras.gov.br/app');&lt;/script&gt;</code></pre>
+                </div>
+            </section>
+
+            <section class="doc-section mb-16">
+                <h2 class="text-2xl font-bold mb-6">Mapeamento de Funções (JS)</h2>
+                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-100">
+                    <table class="w-full text-left font-sans">
+                        <thead class="bg-slate-50 border-b">
+                            <tr>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500 text-slate-500">Recurso</th>
+                                <th class="px-6 py-4 text-xs font-bold uppercase text-slate-500 text-slate-500">Implementação
+                                    Recomendada</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <tr>
+                                <td class="px-6 py-4 font-bold text-brand-primary">Tamanho da Fonte</td>
+                                <td class="px-6 py-4">Adicionar/remover classes de multiplicador (Ex: `text-lg`,
+                                    `text-xl`) no `html` ou usar `rem` dinâmico.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-bold text-brand-primary">Libras (VLibras)</td>
+                                <td class="px-6 py-4">Utilização do widget VLibras atravês de script injetado, permitindo a tradução de conteúdos para a Língua Brasileira de Sinais.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-bold text-brand-primary">Leitura de Tela</td>
+                                <td class="px-6 py-4">Utilizar tags `aria-label` e a Web Speech API com seleção de vozes naturais.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- VLibras Widget -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <!-- Scripts for Demo Interaction -->
+    <script>
+        // Initialize VLibras
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+        let currentSize = 100;
+        let voices = [];
+
+        function adjustFontSize(dir) {
+            currentSize += (dir * 10);
+            if (currentSize < 80) currentSize = 80;
+            if (currentSize > 200) currentSize = 200;
+            document.getElementById('demo-text-area').style.fontSize = currentSize + '%';
+        }
+
+        function toggleContrast() {
+            document.getElementById('demo-text-area').classList.toggle('high-contrast-mode');
+            document.getElementById('contrast-toggle').classList.toggle('active');
+        }
+
+        function toggleLibras() {
+            const librasBtn = document.querySelector('[vw-access-button]');
+            if (librasBtn) librasBtn.click();
+            document.getElementById('libras-toggle').classList.toggle('active');
+        }
+
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+            const voiceSelect = document.getElementById('voice-select');
+            if (!voiceSelect) return;
+            
+            voiceSelect.innerHTML = '';
+
+            const ptVoices = voices.filter(v => v.lang.startsWith('pt'));
+            
+            if (ptVoices.length === 0) {
+                const opt = document.createElement('option');
+                opt.textContent = "Nenhuma voz PT encontrada";
+                voiceSelect.appendChild(opt);
+                return;
+            }
+
+            ptVoices.forEach((voice, index) => {
+                const option = document.createElement('option');
+                // Clean up name
+                let name = voice.name.replace('Microsoft ', '').replace('Google ', '');
+                const isNatural = voice.name.includes('Natural') || voice.name.includes('Google');
+                
+                option.textContent = `${isNatural ? '⭐ ' : ''}${name}`;
+                option.value = index;
+                
+                if (isNatural) option.selected = true;
+                
+                voiceSelect.appendChild(option);
+            });
+        }
+
+        function readAloud() {
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                document.getElementById('read-toggle').classList.remove('active');
+                return;
+            }
+
+            const text = document.getElementById('demo-text-area').innerText;
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voiceSelect = document.getElementById('voice-select');
+            const rateInput = document.getElementById('voice-rate');
+            
+            const selectedVoiceIndex = voiceSelect.value;
+            const ptVoices = voices.filter(v => v.lang.startsWith('pt'));
+            
+            if (ptVoices[selectedVoiceIndex]) {
+                utterance.voice = ptVoices[selectedVoiceIndex];
+            }
+            
+            utterance.rate = parseFloat(rateInput.value) || 1.0;
+            utterance.pitch = 1.0;
+            
+            const btn = document.getElementById('read-toggle');
+            window.speechSynthesis.speak(utterance);
+            btn.classList.add('active');
+            utterance.onend = () => btn.classList.remove('active');
+        }
+
+        // Voice handling
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        // Initial load attempt
+        setTimeout(loadVoices, 100);
+
+        lucide.createIcons();
+    </script>
+    <script src="./doc-layout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+:root {
+    /* Design Tokens — GOINFRA / Governo de Goiás */
+    --brand-primary: #00B140;
+    /* Verde institucional (GO) */
+    --brand-secondary: #2D4B9B;
+    /* Azul institucional (INFRA / bandeira) */
+    --brand-main: var(--brand-primary);
+    --brand-gold: #FDE100;
+    /* Amarelo da bandeira */
+
+    --brand-blue: #2D4B9B;
+    --brand-blue-dark: #1E3770;
+    --brand-blue-light: #3D5AAD;
+
+    --text-primary: #1A202C;
+    --text-secondary: #4A5568;
+    --neutral-300: #E2E8F0;
+    --feedback-success: #10B981;
+    --feedback-error: #EF4444;
+    --feedback-warning: #F59E0B;
+    --feedback-info: #3B82F6;
+    --feedback-neutral: #94A3B8;
+
+    --sidebar-bg: var(--brand-blue);
+    --sidebar-text: #FFFFFF;
+    --sidebar-item-hover: rgba(255, 255, 255, 0.1);
+    --sidebar-item-active: rgba(255, 255, 255, 0.15);
+
+    --spacing-ds-safe: 32px;
+
+    --bg-card: #ffffff;
+    --border-color: var(--neutral-300);
+    --bg-icon-container: #E8F8EF;
+    --bg-table-zebra: #F7FAFC;
+
+    --surface-background-light: #f4fbf7;
+    --surface-background-dark: #0a0a0a;
+
+    --spacing-xxs: 4px;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+
+    --font-family-display: 'Inter',
+        'Segoe UI',
+        Arial,
+        sans-serif;
+    --font-family-body: 'Inter',
+        'Calibri',
+        sans-serif;
+    --font-family-mono: 'Fira Code', monospace;
+
+    --font-size-h1: 2.25rem;
+    --font-size-h2: 1.875rem;
+    --font-size-h3: 1.5rem;
+    --font-size-h4: 1.25rem;
+    --font-size-h5: 1.125rem;
+    --font-size-h6: 1rem;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-pill: 9999px;
+    --radius-full: 9999px;
+    --border-width: 1px;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+    --switch-width: 44px;
+    --switch-height: 24px;
+    --switch-knob-size: 20px;
+    --switch-bg-off: var(--neutral-300);
+    --switch-bg-on: var(--brand-main);
+    --switch-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    --skeleton-base: #E2E8F0;
+    --skeleton-highlight: #F1F5F9;
+}
+
+/* Global Skeleton Animation */
+@keyframes sgp-skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.sgp-skeleton {
+    background: linear-gradient(90deg,
+            var(--skeleton-base) 25%,
+            var(--skeleton-highlight) 50%,
+            var(--skeleton-base) 75%);
+    background-size: 400% 100%;
+    animation: sgp-skeleton-loading 1.5s infinite linear;
+    border-radius: 4px;
+    display: inline-block;
+    min-height: 1em;
+}
